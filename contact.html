@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Iris Care Services</title>
+  <meta name="description" content="Get in touch with Iris Care Services. Book a free home assessment, request a callback, or ask a question. Hemel Hempstead, Hertfordshire." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .contact-method {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 20px; border-radius: var(--radius-md);
+      border: 1px solid var(--border); background: white;
+      transition: all var(--transition); cursor: pointer;
+    }
+    .contact-method:hover { box-shadow: var(--shadow-md); border-color: var(--primary); }
+    .contact-method-icon {
+      width: 50px; height: 50px; border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; flex-shrink: 0;
+    }
+    .contact-method h4 { margin-bottom: 2px; font-size: 1rem; }
+    .contact-method p  { font-size: 0.85rem; color: var(--text-light); margin-bottom: 4px; }
+    .contact-method a  { font-size: 0.9rem; font-weight: 600; color: var(--primary); }
+    .form-tabs { display: flex; border-bottom: 2px solid var(--border); margin-bottom: 32px; }
+    .form-tab {
+      padding: 12px 24px; font-weight: 600; font-size: 0.9rem;
+      cursor: pointer; border-bottom: 2px solid transparent;
+      margin-bottom: -2px; transition: all var(--transition); color: var(--text-light);
+      background: none; border-top: none; border-left: none; border-right: none;
+    }
+    .form-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .form-panel { display: none; }
+    .form-panel.active { display: block; }
+    .hours-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      display: inline-block; margin-right: 6px;
+    }
+    .map-placeholder {
+      background: linear-gradient(135deg, #E0F2FE, #BAE6FD);
+      border-radius: var(--radius-xl); height: 360px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 12px; text-align: center;
+      border: 2px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🌸</div>Iris Care Services</a>
+    <div class="nav-links">
+      <a href="index.html"         class="nav-link">Home</a>
+      <a href="services.html"      class="nav-link">Services</a>
+      <a href="assessment.html"    class="nav-link">Care Assessment</a>
+      <a href="family-portal.html" class="nav-link">Family Portal</a>
+      <a href="careers.html"       class="nav-link">Careers</a>
+      <a href="contact.html"       class="nav-link active">Contact</a>
+    </div>
+    <a href="tel:07369206962" class="btn btn-primary btn-sm nav-cta">📞 Call Now</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html" class="nav-link">Home</a>
+  <a href="services.html" class="nav-link">Services</a>
+  <a href="assessment.html" class="nav-link">Care Assessment</a>
+  <a href="family-portal.html" class="nav-link">Family Portal</a>
+  <a href="careers.html" class="nav-link">Careers</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+  <a href="tel:07369206962" class="btn btn-primary">📞 Call Us</a>
+</div>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> <span>›</span> <span>Contact</span></div>
+    <h1>Get in Touch</h1>
+    <p>We're here to answer your questions, arrange a free home assessment, or just have a chat about care options.</p>
+  </div>
+</div>
+
+<!-- QUICK CONTACT METHODS -->
+<section class="section-sm bg-light">
+  <div class="container">
+    <div class="grid-3" style="gap:16px; margin-bottom:0;">
+      <a href="tel:07369206962" class="contact-method" style="text-decoration:none;">
+        <div class="contact-method-icon" style="background:var(--primary-light);">📞</div>
+        <div>
+          <h4>Call Us</h4>
+          <p>Speak to someone right now</p>
+          <span>07369 206962</span>
+        </div>
+      </a>
+      <a href="mailto:info@iriscareservices.co.uk" class="contact-method" style="text-decoration:none;">
+        <div class="contact-method-icon" style="background:var(--secondary-light);">✉</div>
+        <div>
+          <h4>Email Us</h4>
+          <p>We reply within 4 hours</p>
+          <span>info@iriscareservices.co.uk</span>
+        </div>
+      </a>
+      <a href="assessment.html" class="contact-method" style="text-decoration:none;">
+        <div class="contact-method-icon" style="background:var(--accent-light);">🏠</div>
+        <div>
+          <h4>Free Home Assessment</h4>
+          <p>No obligation, at a time to suit you</p>
+          <span>Book online →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTACT SECTION -->
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="align-items:flex-start; gap:64px;">
+
+      <!-- FORMS -->
+      <div class="animate-fade-up">
+        <div class="form-tabs">
+          <button class="form-tab active" onclick="switchTab(this, 'enquiry')">📋 Enquiry Form</button>
+          <button class="form-tab" onclick="switchTab(this, 'callback')">📞 Request Callback</button>
+          <button class="form-tab" onclick="switchTab(this, 'assessment')">🏠 Book Assessment</button>
+        </div>
+
+        <!-- Enquiry Form -->
+        <div class="form-panel active" id="panel-enquiry">
+          <h3 style="margin-bottom:8px;">General Enquiry</h3>
+          <p style="margin-bottom:24px; font-size:0.9rem; color:var(--text-light);">Ask us anything — we'll get back to you within 4 working hours.</p>
+          <form onsubmit="handleContactForm(event)">
+            <div class="grid-2" style="gap:16px;">
+              <div class="form-group">
+                <label class="form-label">Your Name *</label>
+                <input class="form-input" type="text" placeholder="Jane Smith" required />
+                <div class="form-error" style="display:none;">Required</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number *</label>
+                <input class="form-input" type="tel" placeholder="07xxx xxxxxx" required />
+                <div class="form-error" style="display:none;">Required</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input class="form-input" type="email" placeholder="jane@example.com" required />
+              <div class="form-error" style="display:none;">Required</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">What are you enquiring about?</label>
+              <select class="form-select">
+                <option>Personal Care</option>
+                <option>Dementia & Alzheimer's Care</option>
+                <option>Companionship</option>
+                <option>Live-in Care</option>
+                <option>Pricing &amp; Costs</option>
+                <option>Funding Options</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Your Message</label>
+              <textarea class="form-textarea" placeholder="Tell us a little about the situation and what you're looking for…"></textarea>
+            </div>
+            <div style="font-size:0.8rem; color:var(--text-light); margin-bottom:16px;">
+              By submitting this form you agree to our <a href="#" style="color:var(--primary);">Privacy Policy</a>. We never share your data with third parties.
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:16px;">Send Enquiry</button>
+          </form>
+        </div>
+
+        <!-- Callback Form -->
+        <div class="form-panel" id="panel-callback">
+          <h3 style="margin-bottom:8px;">Request a Callback</h3>
+          <p style="margin-bottom:24px; font-size:0.9rem; color:var(--text-light);">We'll call you back within 30 minutes during office hours (Mon–Fri 8am–6pm).</p>
+          <form onsubmit="handleCallback(event)">
+            <div class="form-group">
+              <label class="form-label">Your Name *</label>
+              <input class="form-input" type="text" placeholder="Jane Smith" required />
+              <div class="form-error" style="display:none;">Required</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number *</label>
+              <input class="form-input" type="tel" placeholder="07xxx xxxxxx" required />
+              <div class="form-error" style="display:none;">Required</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Best time to call *</label>
+              <select class="form-select" required>
+                <option value="">Select a time…</option>
+                <option>As soon as possible</option>
+                <option>Morning (8am–12pm)</option>
+                <option>Afternoon (12pm–5pm)</option>
+                <option>Evening (5pm–7pm)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Reason for callback</label>
+              <textarea class="form-textarea" placeholder="Briefly describe what you'd like to discuss…" style="min-height:80px;"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:16px;">📞 Request Callback</button>
+          </form>
+        </div>
+
+        <!-- Book Assessment -->
+        <div class="form-panel" id="panel-assessment">
+          <h3 style="margin-bottom:8px;">Book a Free Home Assessment</h3>
+          <p style="margin-bottom:24px; font-size:0.9rem; color:var(--text-light);">A friendly care coordinator will visit at a convenient time — no pressure, no commitment.</p>
+          <form onsubmit="handleBooking(event)">
+            <div class="grid-2" style="gap:16px;">
+              <div class="form-group">
+                <label class="form-label">Your Name *</label>
+                <input class="form-input" type="text" placeholder="Jane Smith" required />
+                <div class="form-error" style="display:none;">Required</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number *</label>
+                <input class="form-input" type="tel" placeholder="07xxx xxxxxx" required />
+                <div class="form-error" style="display:none;">Required</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Address for the visit *</label>
+              <input class="form-input" type="text" placeholder="123 High Street, Hemel Hempstead, HP1 1AA" required />
+              <div class="form-error" style="display:none;">Required</div>
+            </div>
+            <div class="grid-2" style="gap:16px;">
+              <div class="form-group">
+                <label class="form-label">Preferred date</label>
+                <input class="form-input" type="date" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Preferred time</label>
+                <select class="form-select">
+                  <option>Morning (9–12)</option>
+                  <option>Afternoon (12–5)</option>
+                  <option>Evening (5–7)</option>
+                  <option>Flexible</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Who needs care?</label>
+              <select class="form-select">
+                <option>My parent / relative</option>
+                <option>My partner / spouse</option>
+                <option>Myself</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Type of care needed</label>
+              <select class="form-select">
+                <option>Personal care</option>
+                <option>Dementia / memory care</option>
+                <option>Companionship</option>
+                <option>Live-in care</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-accent" style="width:100%; justify-content:center; padding:16px;">Book My Free Assessment</button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- CONTACT INFO -->
+      <div class="animate-fade-up">
+
+        <div class="card" style="margin-bottom:24px; padding:32px;">
+          <h3 style="margin-bottom:24px;">Office Information</h3>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <div style="font-size:1.4rem; flex-shrink:0; margin-top:2px;">📍</div>
+              <div>
+                <div style="font-weight:600; margin-bottom:4px;">Our Address</div>
+                <div style="font-size:0.875rem; color:var(--text-mid);">Suite F, Breakspear Park<br>Breakspear Way<br>Hemel Hempstead, HP2 4TZ</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <div style="font-size:1.4rem; flex-shrink:0;">📞</div>
+              <div>
+                <div style="font-weight:600; margin-bottom:4px;">Phone</div>
+                <a href="tel:07369206962" style="font-size:0.9rem; color:var(--primary); font-weight:600;">07369 206962</a>
+                <div style="font-size:0.8rem; color:var(--text-light);">Emergency line available 24/7</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <div style="font-size:1.4rem; flex-shrink:0;">✉</div>
+              <div>
+                <div style="font-weight:600; margin-bottom:4px;">Email</div>
+                <a href="mailto:info@iriscareservices.co.uk" style="font-size:0.875rem; color:var(--primary); font-weight:600;">info@iriscareservices.co.uk</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:24px; padding:32px;">
+          <h3 style="margin-bottom:20px;">Opening Hours</h3>
+          <div class="hours-row">
+            <div style="display:flex; align-items:center;"><span class="status-dot" style="background:var(--secondary);"></span>Monday – Friday</div>
+            <span style="font-weight:600;">8:00am – 6:00pm</span>
+          </div>
+          <div class="hours-row">
+            <div style="display:flex; align-items:center;"><span class="status-dot" style="background:var(--accent);"></span>Saturday</div>
+            <span style="font-weight:600;">9:00am – 1:00pm</span>
+          </div>
+          <div class="hours-row">
+            <div style="display:flex; align-items:center;"><span class="status-dot" style="background:#EF4444;"></span>Sunday</div>
+            <span style="font-weight:600;">Closed (emergency only)</span>
+          </div>
+          <div class="hours-row" style="border-top:2px solid var(--border); margin-top:8px; padding-top:16px;">
+            <div style="display:flex; align-items:center;"><span class="status-dot" style="background:var(--primary);"></span>Emergency line</div>
+            <span style="font-weight:600; color:var(--primary);">24/7 Always</span>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          <div style="font-size:3rem;">🗺️</div>
+          <div style="font-weight:700; font-size:1.1rem; color:var(--text-dark);">Breakspear Park, Hemel Hempstead</div>
+          <div style="font-size:0.875rem; color:var(--text-mid);">HP2 4TZ</div>
+          <a href="https://maps.google.com/?q=Breakspear+Park+Hemel+Hempstead+HP2+4TZ" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="margin-top:8px;">Open in Google Maps →</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE AREA -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-header centered animate-fade-up" style="margin-bottom:48px;">
+      <div class="section-label">🗺️ Coverage Area</div>
+      <h2>Areas We Serve</h2>
+      <p>We provide home care services across Hemel Hempstead and the surrounding areas of Hertfordshire.</p>
+    </div>
+    <div class="grid-4 animate-fade-up">
+      <div style="text-align:center; padding:20px; background:white; border-radius:var(--radius-md); border:1px solid var(--border);">
+        <div style="font-size:1.5rem; margin-bottom:8px;">📍</div>
+        <div style="font-weight:600;">Hemel Hempstead</div>
+        <div style="font-size:0.8rem; color:var(--text-light);">HP1, HP2, HP3</div>
+      </div>
+      <div style="text-align:center; padding:20px; background:white; border-radius:var(--radius-md); border:1px solid var(--border);">
+        <div style="font-size:1.5rem; margin-bottom:8px;">📍</div>
+        <div style="font-weight:600;">Berkhamsted</div>
+        <div style="font-size:0.8rem; color:var(--text-light);">HP4</div>
+      </div>
+      <div style="text-align:center; padding:20px; background:white; border-radius:var(--radius-md); border:1px solid var(--border);">
+        <div style="font-size:1.5rem; margin-bottom:8px;">📍</div>
+        <div style="font-weight:600;">Tring</div>
+        <div style="font-size:0.8rem; color:var(--text-light);">HP23</div>
+      </div>
+      <div style="text-align:center; padding:20px; background:white; border-radius:var(--radius-md); border:1px solid var(--border);">
+        <div style="font-size:1.5rem; margin-bottom:8px;">📍</div>
+        <div style="font-weight:600;">St Albans</div>
+        <div style="font-size:0.8rem; color:var(--text-light);">AL1–AL4</div>
+      </div>
+      <div style="text-align:center; padding:20px; background:white; border-radius:var(--radius-md); border:1px solid var(--border);">
+        <div style="font-size:1.5rem; margin-bottom:8px;">📍</div>
+        <div style="font-weight:600;">Harpenden</div>
+        <div style="font-size:0.8rem; color:var(--text-light);">AL5</div>
+      </div>
+      <div style="text-align:center; padding:20px; background:white; border-radius:var(--radius-md); border:1px solid var(--border);">
+        <div style="font-size:1.5rem; margin-bottom:8px;">📍</div>
+        <div style="font-weight:600;">Watford</div>
+        <div style="font-size:0.8rem; color:var(--text-light);">WD17–WD25</div>
+      </div>
+      <div style="text-align:center; padding:20px; background:white; border-radius:var(--radius-md); border:1px solid var(--border);">
+        <div style="font-size:1.5rem; margin-bottom:8px;">📍</div>
+        <div style="font-weight:600;">Luton / Dunstable</div>
+        <div style="font-size:0.8rem; color:var(--text-light);">LU1–LU7</div>
+      </div>
+      <div style="text-align:center; padding:20px; background:var(--primary-light); border-radius:var(--radius-md); border:2px solid var(--primary); cursor:pointer;" onclick="document.getElementById('panel-enquiry').querySelector('input').focus()">
+        <div style="font-size:1.5rem; margin-bottom:8px;">🔍</div>
+        <div style="font-weight:600; color:var(--primary);">Not listed?</div>
+        <div style="font-size:0.8rem; color:var(--primary);">Ask us — we may still cover your area</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="color:white;"><div class="nav-logo-icon">🌸</div>Iris Care Services</a>
+        <p>Compassionate home care across Hemel Hempstead and Hertfordshire. CQC regulated. Skills for Care endorsed.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#">f</a>
+          <a class="social-btn" href="#">&#9825;</a>
+          <a class="social-btn" href="mailto:info@iriscareservices.co.uk">@</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="services.html#personal">Personal Care</a></li>
+          <li><a href="services.html#dementia">Dementia Care</a></li>
+          <li><a href="services.html#companionship">Companionship</a></li>
+          <li><a href="services.html#livein">Live-in Care</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="assessment.html">Care Assessment</a></li>
+          <li><a href="family-portal.html">Family Portal</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:07369206962">📞 07369 206962</a></li>
+          <li><a href="mailto:info@iriscareservices.co.uk">✉ info@iriscareservices.co.uk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 Iris Care Services Ltd. All rights reserved.</div>
+      <div class="footer-certs">
+        <span class="cert-badge">CQC Regulated</span>
+        <span class="cert-badge">ICO Registered</span>
+        <span class="cert-badge">Skills for Care</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="chat-float">💬</button>
+<div class="chat-bubble">
+  <button class="chat-close">✕</button>
+  <h4>👋 Need urgent help?</h4>
+  <p>Call us now — our team is ready.</p>
+  <a href="tel:07369206962" class="btn btn-primary btn-sm" style="width:100%; justify-content:center;">📞 07369 206962</a>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  function switchTab(btn, panel) {
+    document.querySelectorAll('.form-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + panel).classList.add('active');
+  }
+
+  function handleBooking(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Booking…'; btn.disabled = true;
+    setTimeout(() => {
+      form.innerHTML = '<div class="form-success" style="padding:32px;">🏠 <strong>Assessment booked!</strong><br><br>We\'ll confirm your appointment by phone within 2 hours. See you soon!</div>';
+    }, 1400);
+  }
+
+  // Set min date for the date picker to today
+  const dateInput = document.querySelector('input[type="date"]');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+  }
+</script>
+</body>
+</html>

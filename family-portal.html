@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Portal — Iris Care Services</title>
+  <meta name="description" content="The Iris Care Family Portal — stay connected with your loved one's care. Live updates, visit logs, messaging and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* Portal tabs */
+    .portal-nav {
+      background: white; border-bottom: 1px solid var(--border);
+      position: sticky; top: 74px; z-index: 100;
+    }
+    .portal-nav-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 0 24px;
+      display: flex; gap: 0; overflow-x: auto;
+    }
+    .portal-tab {
+      padding: 16px 22px; font-weight: 600; font-size: 0.875rem;
+      border-bottom: 3px solid transparent; color: var(--text-light);
+      cursor: pointer; white-space: nowrap; transition: all var(--transition);
+      background: none; border-top: none; border-left: none; border-right: none;
+    }
+    .portal-tab:hover { color: var(--primary); }
+    .portal-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .portal-section { display: none; }
+    .portal-section.active { display: block; }
+
+    /* Login overlay */
+    .login-overlay {
+      position: fixed; inset: 0;
+      background: linear-gradient(135deg, #0C4A6E 0%, #0E7490 100%);
+      z-index: 500; display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .login-box {
+      background: white; border-radius: var(--radius-xl);
+      padding: 48px 40px; max-width: 440px; width: 100%; text-align: center;
+    }
+    .login-box .logo { font-size: 3rem; margin-bottom: 12px; }
+    .login-box h2 { margin-bottom: 8px; }
+    .login-box p { margin-bottom: 32px; color: var(--text-light); font-size:0.9rem; }
+    .demo-hint {
+      background: var(--accent-light); border-radius: var(--radius-md);
+      padding: 12px 16px; font-size: 0.8rem; color: #92400E; margin-bottom: 20px; text-align:left;
+    }
+    /* Pill status */
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 100px;
+      font-size: 0.78rem; font-weight: 600;
+    }
+    .pill-green  { background: var(--secondary-light); color: #065F46; }
+    .pill-blue   { background: var(--primary-light);   color: var(--primary); }
+    .pill-amber  { background: var(--accent-light);    color: #92400E; }
+    /* Notification badge */
+    .notif-badge {
+      background: var(--danger); color: white; border-radius: 100px;
+      font-size: 0.7rem; font-weight: 700; padding: 1px 6px; margin-left: 4px;
+    }
+    /* Visit log */
+    .visit-row {
+      display: flex; gap: 16px; padding: 18px 0;
+      border-bottom: 1px solid var(--border); align-items: flex-start;
+    }
+    .visit-row:last-child { border-bottom: none; }
+    .visit-time { font-size: 0.8rem; color: var(--text-light); min-width: 70px; padding-top: 2px; }
+    .visit-dot {
+      width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; margin-top: 4px;
+    }
+    .visit-dot.completed { background: var(--secondary); }
+    .visit-dot.scheduled { background: var(--primary); border: 2px solid var(--primary-light); }
+    .visit-content { flex: 1; }
+    .visit-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+    .visit-detail { font-size: 0.82rem; color: var(--text-light); }
+    /* Message thread */
+    .message-bubble {
+      max-width: 75%; padding: 12px 16px; border-radius: var(--radius-md);
+      font-size: 0.875rem; line-height: 1.6; margin-bottom: 12px;
+    }
+    .message-bubble.received {
+      background: var(--bg-light); border: 1px solid var(--border);
+      border-bottom-left-radius: 4px; align-self: flex-start;
+    }
+    .message-bubble.sent {
+      background: var(--primary); color: white;
+      border-bottom-right-radius: 4px; align-self: flex-end;
+    }
+    .message-meta { font-size: 0.75rem; color: var(--text-light); margin-bottom: 4px; }
+    .message-thread { display: flex; flex-direction: column; gap: 4px; padding: 20px; max-height: 400px; overflow-y: auto; }
+    .message-input-row {
+      display: flex; gap: 12px; padding: 16px 20px;
+      border-top: 1px solid var(--border);
+    }
+    /* Mood tracker */
+    .mood-btn {
+      width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--border);
+      background: white; cursor: pointer; font-size: 1.6rem;
+      transition: all var(--transition); display: flex; align-items: center; justify-content: center;
+    }
+    .mood-btn:hover, .mood-btn.selected { border-color: var(--primary); background: var(--primary-light); transform: scale(1.1); }
+    /* Calendar */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-cell {
+      aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+      border-radius: 50%; font-size: 0.82rem; cursor: pointer;
+      transition: all var(--transition);
+    }
+    .cal-cell.has-visit { background: var(--primary-light); color: var(--primary); font-weight: 700; }
+    .cal-cell.today { background: var(--primary); color: white; font-weight: 700; }
+    .cal-cell.header { font-weight: 700; font-size: 0.75rem; color: var(--text-light); cursor: default; }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN OVERLAY -->
+<div class="login-overlay" id="login-overlay">
+  <div class="login-box">
+    <div class="logo">🌸</div>
+    <h2>Family Portal</h2>
+    <p>Sign in to view your loved one's care updates, visit logs and messages from your care team.</p>
+    <div class="demo-hint">
+      <strong>Demo mode:</strong> Enter any email and password to preview the portal.
+    </div>
+    <form onsubmit="doLogin(event)" style="text-align:left;">
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="you@example.com" required id="login-email" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" placeholder="••••••••" required id="login-pass" />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:15px; margin-top:8px;" id="login-btn">Sign In to Portal</button>
+    </form>
+    <div style="margin-top:16px; font-size:0.82rem; color:var(--text-light);">
+      Not registered? <a href="contact.html" style="color:var(--primary); font-weight:600;">Contact your care coordinator</a>
+    </div>
+    <div style="margin-top:8px; font-size:0.82rem;">
+      <a href="index.html" style="color:var(--text-light);">← Back to main site</a>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN PORTAL (hidden until login) -->
+<div id="portal-content" style="display:none;">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🌸</div>Iris Care Services</a>
+    <div class="nav-links">
+      <a href="index.html"         class="nav-link">Main Site</a>
+      <a href="services.html"      class="nav-link">Services</a>
+      <a href="contact.html"       class="nav-link">Contact Team</a>
+    </div>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <div style="font-size:0.875rem; color:var(--text-mid);">Margaret's Family Portal</div>
+      <button onclick="doLogout()" class="btn btn-secondary btn-sm">Sign Out</button>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- DASHBOARD HEADER -->
+<div class="dashboard-header">
+  <div class="container">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:24px;">
+      <div>
+        <div style="font-size:0.875rem; color:rgba(255,255,255,0.7); margin-bottom:8px;">Good morning! You're viewing the care portal for</div>
+        <h1 style="color:white; font-size:2rem; margin-bottom:8px;">Margaret Thompson</h1>
+        <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+          <span class="status-pill pill-green">● Care Active</span>
+          <span style="color:rgba(255,255,255,0.7); font-size:0.875rem;">Lead Carer: Sarah Davies</span>
+          <span style="color:rgba(255,255,255,0.7); font-size:0.875rem;">Personal Care + Companionship</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="contact.html" class="btn btn-ghost btn-sm">Message Team</a>
+        <a href="tel:07369206962" class="btn btn-accent btn-sm">📞 Emergency Call</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PORTAL NAVIGATION -->
+<div class="portal-nav">
+  <div class="portal-nav-inner">
+    <button class="portal-tab active" onclick="switchPortalTab(this, 'overview')">📊 Overview</button>
+    <button class="portal-tab" onclick="switchPortalTab(this, 'visits')">📅 Visit Log</button>
+    <button class="portal-tab" onclick="switchPortalTab(this, 'care-plan')">📋 Care Plan</button>
+    <button class="portal-tab" onclick="switchPortalTab(this, 'messages')">💬 Messages <span class="notif-badge">2</span></button>
+    <button class="portal-tab" onclick="switchPortalTab(this, 'wellbeing')">❤️ Wellbeing</button>
+    <button class="portal-tab" onclick="switchPortalTab(this, 'documents')">📁 Documents</button>
+  </div>
+</div>
+
+<!-- ===== OVERVIEW TAB ===== -->
+<div class="portal-section active" id="tab-overview">
+  <div class="container" style="padding-top:40px; padding-bottom:60px;">
+
+    <!-- Metric cards -->
+    <div class="grid-4" style="margin-bottom:32px;">
+      <div class="metric-card animate-fade-up">
+        <div class="metric-icon" style="background:var(--primary-light);">📅</div>
+        <div>
+          <div class="metric-value">3</div>
+          <div class="metric-label">Visits this week</div>
+        </div>
+      </div>
+      <div class="metric-card animate-fade-up">
+        <div class="metric-icon" style="background:var(--secondary-light);">✅</div>
+        <div>
+          <div class="metric-value">12</div>
+          <div class="metric-label">Visits completed this month</div>
+        </div>
+      </div>
+      <div class="metric-card animate-fade-up">
+        <div class="metric-icon" style="background:var(--accent-light);">😊</div>
+        <div>
+          <div class="metric-value">😄</div>
+          <div class="metric-label">Today's recorded mood</div>
+        </div>
+      </div>
+      <div class="metric-card animate-fade-up">
+        <div class="metric-icon" style="background:#EDE9FE;">💊</div>
+        <div>
+          <div class="metric-value">100%</div>
+          <div class="metric-label">Medication adherence</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap:32px; align-items:flex-start;">
+
+      <!-- Recent activity -->
+      <div class="card animate-fade-up" style="padding:28px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+          <h3 style="font-size:1.1rem;">Recent Care Activity</h3>
+          <button onclick="switchPortalTab(document.querySelector('[onclick*=visits]'), 'visits')" style="font-size:0.8rem; color:var(--primary); font-weight:600; background:none; border:none; cursor:pointer;">View all →</button>
+        </div>
+
+        <div class="visit-row">
+          <div class="visit-time">Today<br>10:15am</div>
+          <div class="visit-dot completed"></div>
+          <div class="visit-content">
+            <div class="visit-title">Morning care visit — Sarah Davies</div>
+            <div class="visit-detail">Personal care, breakfast, medication ✓. Margaret was cheerful and asked to watch Coronation Street later. Garden walk (20 min).</div>
+          </div>
+          <span class="status-pill pill-green" style="flex-shrink:0;">Done</span>
+        </div>
+        <div class="visit-row">
+          <div class="visit-time">Today<br>4:00pm</div>
+          <div class="visit-dot scheduled"></div>
+          <div class="visit-content">
+            <div class="visit-title">Afternoon companionship — Sarah Davies</div>
+            <div class="visit-detail">Scheduled visit for tea and afternoon activities.</div>
+          </div>
+          <span class="status-pill pill-blue" style="flex-shrink:0;">Upcoming</span>
+        </div>
+        <div class="visit-row">
+          <div class="visit-time">Yesterday<br>9:30am</div>
+          <div class="visit-dot completed"></div>
+          <div class="visit-content">
+            <div class="visit-title">Morning care — Emma Blackwell</div>
+            <div class="visit-detail">Personal care, breakfast, medication ✓. Good appetite. Enjoyed crossword.</div>
+          </div>
+          <span class="status-pill pill-green" style="flex-shrink:0;">Done</span>
+        </div>
+        <div class="visit-row">
+          <div class="visit-time">Mon<br>10:00am</div>
+          <div class="visit-dot completed"></div>
+          <div class="visit-content">
+            <div class="visit-title">Morning care + pharmacy run — Sarah Davies</div>
+            <div class="visit-detail">Collected repeat prescription. Margaret slightly tired — short rest after lunch. All medication administered.</div>
+          </div>
+          <span class="status-pill pill-green" style="flex-shrink:0;">Done</span>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:24px;">
+
+        <!-- Upcoming schedule -->
+        <div class="card animate-fade-up" style="padding:28px;">
+          <h3 style="font-size:1.1rem; margin-bottom:20px;">Upcoming This Week</h3>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:var(--primary-light); border-radius:var(--radius-md);">
+              <div>
+                <div style="font-weight:600; font-size:0.875rem;">Today 4:00pm</div>
+                <div style="font-size:0.8rem; color:var(--text-light);">Afternoon visit — Sarah</div>
+              </div>
+              <span class="status-pill pill-blue">Today</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:var(--bg-light); border-radius:var(--radius-md);">
+              <div>
+                <div style="font-weight:600; font-size:0.875rem;">Thu 9:30am</div>
+                <div style="font-size:0.8rem; color:var(--text-light);">Morning care — Emma</div>
+              </div>
+              <span class="status-pill pill-amber">Thu</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:var(--bg-light); border-radius:var(--radius-md);">
+              <div>
+                <div style="font-weight:600; font-size:0.875rem;">Fri 10:00am</div>
+                <div style="font-size:0.8rem; color:var(--text-light);">Morning care + GP review — Sarah</div>
+              </div>
+              <span class="status-pill pill-amber">Fri</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notice from care coordinator -->
+        <div class="animate-fade-up" style="background:linear-gradient(135deg,var(--accent-light),#FEF9C3); border-radius:var(--radius-lg); padding:24px; border-left:4px solid var(--accent);">
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <div style="font-size:1.5rem; flex-shrink:0;">📢</div>
+            <div>
+              <div style="font-weight:700; margin-bottom:6px;">Note from your Care Coordinator</div>
+              <div style="font-size:0.875rem; color:var(--text-mid); line-height:1.7;">Margaret's quarterly care review is due on <strong>28 June</strong>. We'll call to arrange a convenient time. If you have any changes or concerns to raise beforehand, please message us.</div>
+              <div style="margin-top:12px; font-size:0.8rem; color:var(--text-light);">— Lisa Hargreaves, Care Coordinator · 14 Jun 2025</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VISITS TAB ===== -->
+<div class="portal-section" id="tab-visits">
+  <div class="container" style="padding-top:40px; padding-bottom:60px; max-width:900px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; flex-wrap:wrap; gap:16px;">
+      <h2>Visit Log — June 2025</h2>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-secondary btn-sm">‹ May</button>
+        <button class="btn btn-secondary btn-sm">July ›</button>
+      </div>
+    </div>
+
+    <!-- Mini calendar -->
+    <div class="card" style="padding:24px; margin-bottom:28px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h4>June 2025</h4>
+        <div style="display:flex; gap:12px; font-size:0.78rem;">
+          <span style="display:flex; align-items:center; gap:5px;"><span style="width:10px;height:10px;border-radius:50%;background:var(--primary);display:inline-block;"></span>Scheduled</span>
+          <span style="display:flex; align-items:center; gap:5px;"><span style="width:10px;height:10px;border-radius:50%;background:var(--secondary);display:inline-block;"></span>Completed</span>
+        </div>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-cell header">M</div><div class="cal-cell header">T</div><div class="cal-cell header">W</div>
+        <div class="cal-cell header">T</div><div class="cal-cell header">F</div><div class="cal-cell header">S</div><div class="cal-cell header">S</div>
+        <div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell">1</div>
+        <div class="cal-cell">2</div><div class="cal-cell has-visit">3</div><div class="cal-cell">4</div><div class="cal-cell has-visit">5</div><div class="cal-cell has-visit">6</div><div class="cal-cell">7</div><div class="cal-cell">8</div>
+        <div class="cal-cell">9</div><div class="cal-cell has-visit">10</div><div class="cal-cell">11</div><div class="cal-cell has-visit">12</div><div class="cal-cell has-visit">13</div><div class="cal-cell">14</div><div class="cal-cell">15</div>
+        <div class="cal-cell today">16</div><div class="cal-cell has-visit" style="background:var(--primary);color:white;opacity:0.6;">17</div><div class="cal-cell">18</div><div class="cal-cell has-visit" style="opacity:0.5;">19</div><div class="cal-cell has-visit" style="opacity:0.5;">20</div><div class="cal-cell">21</div><div class="cal-cell">22</div>
+      </div>
+    </div>
+
+    <!-- Log entries -->
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div style="padding:20px 28px; border-bottom:1px solid var(--border); font-weight:700;">All Visits</div>
+      <div style="padding:0 28px;">
+        <div class="visit-row">
+          <div class="visit-time">16 Jun<br>10:15am</div>
+          <div class="visit-dot completed"></div>
+          <div class="visit-content">
+            <div class="visit-title">Morning care — Sarah Davies (55 min)</div>
+            <div class="visit-detail">Personal care completed ✓ · Medication administered ✓ · Breakfast (porridge, tea) · Garden walk 20 min. <strong>Carer note:</strong> Margaret in excellent spirits today, mentioned her granddaughter's visit tomorrow.</div>
+          </div>
+        </div>
+        <div class="visit-row">
+          <div class="visit-time">13 Jun<br>9:30am</div>
+          <div class="visit-dot completed"></div>
+          <div class="visit-content">
+            <div class="visit-title">Morning care — Emma Blackwell (1hr)</div>
+            <div class="visit-detail">Personal care ✓ · Medication ✓ · Good appetite. Enjoyed crossword puzzle. Slight stiffness in left knee noted — added to care notes for coordinator review.</div>
+          </div>
+        </div>
+        <div class="visit-row">
+          <div class="visit-time">12 Jun<br>3:30pm</div>
+          <div class="visit-dot completed"></div>
+          <div class="visit-content">
+            <div class="visit-title">Afternoon companionship — Sarah Davies (1.5hr)</div>
+            <div class="visit-detail">Afternoon tea, chat and album sorting. Watched Antiques Roadshow together. Very good mood. Letter written to pen pal.</div>
+          </div>
+        </div>
+        <div class="visit-row">
+          <div class="visit-time">10 Jun<br>10:00am</div>
+          <div class="visit-dot completed"></div>
+          <div class="visit-content">
+            <div class="visit-title">Morning care + pharmacy — Sarah Davies (1hr 15min)</div>
+            <div class="visit-detail">Collected repeat prescription ✓ · Personal care ✓ · Medication ✓ · Margaret slightly tired after pharmacy. Short rest after lunch. All well.</div>
+          </div>
+        </div>
+        <div class="visit-row">
+          <div class="visit-time">5 Jun<br>9:15am</div>
+          <div class="visit-dot completed"></div>
+          <div class="visit-content">
+            <div class="visit-title">Morning care — Emma Blackwell (50 min)</div>
+            <div class="visit-detail">Personal care ✓ · Medication ✓ · Made scrambled eggs per Margaret's request. Listened to Radio 4 together. Mood: happy.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CARE PLAN TAB ===== -->
+<div class="portal-section" id="tab-care-plan">
+  <div class="container" style="padding-top:40px; padding-bottom:60px; max-width:860px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; flex-wrap:wrap; gap:16px;">
+      <div>
+        <h2>Margaret's Care Plan</h2>
+        <p style="color:var(--text-light); font-size:0.9rem;">Last reviewed: 12 March 2025 · Next review: 28 June 2025</p>
+      </div>
+      <span class="status-pill pill-green" style="font-size:0.875rem; padding:8px 16px;">● Active Plan</span>
+    </div>
+
+    <div class="grid-2" style="gap:24px;">
+      <div class="card" style="padding:28px;">
+        <h4 style="margin-bottom:16px;">📋 Care Requirements</h4>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:0.875rem;">
+          <div style="display:flex; align-items:center; gap:10px;"><span style="color:var(--secondary); font-weight:700;">✓</span>Personal hygiene support (daily)</div>
+          <div style="display:flex; align-items:center; gap:10px;"><span style="color:var(--secondary); font-weight:700;">✓</span>Medication prompting (morning)</div>
+          <div style="display:flex; align-items:center; gap:10px;"><span style="color:var(--secondary); font-weight:700;">✓</span>Meal preparation (breakfast)</div>
+          <div style="display:flex; align-items:center; gap:10px;"><span style="color:var(--secondary); font-weight:700;">✓</span>Companionship visits (3×/wk)</div>
+          <div style="display:flex; align-items:center; gap:10px;"><span style="color:var(--secondary); font-weight:700;">✓</span>Light domestic tasks</div>
+          <div style="display:flex; align-items:center; gap:10px;"><span style="color:var(--secondary); font-weight:700;">✓</span>Pharmacy collection (monthly)</div>
+        </div>
+      </div>
+      <div class="card" style="padding:28px;">
+        <h4 style="margin-bottom:16px;">❤️ Preferences &amp; Likes</h4>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:0.875rem; color:var(--text-mid);">
+          <div>📺 Coronation Street, Antiques Roadshow</div>
+          <div>🧩 Crossword puzzles, card games</div>
+          <div>🎵 Classic swing &amp; Frank Sinatra</div>
+          <div>🌹 Gardening — roses especially</div>
+          <div>☕ Tea with milk, no sugar · Porridge mornings</div>
+          <div>✉ Pen pals — writes letters regularly</div>
+        </div>
+      </div>
+      <div class="card" style="padding:28px;">
+        <h4 style="margin-bottom:16px;">⚕️ Medical Notes</h4>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:0.875rem; color:var(--text-mid);">
+          <div>💊 Amlodipine 5mg (morning) · Atorvastatin (evening)</div>
+          <div>⚠️ Mild arthritis — left knee, right hip</div>
+          <div>👁️ Glasses required for reading</div>
+          <div>🦻 Hearing aid (right ear)</div>
+          <div>🚫 No known allergies</div>
+          <div>GP: Dr Patel, Marlowes Surgery — 01442 XXXXXX</div>
+        </div>
+      </div>
+      <div class="card" style="padding:28px;">
+        <h4 style="margin-bottom:16px;">🚨 Emergency Contacts</h4>
+        <div style="display:flex; flex-direction:column; gap:12px; font-size:0.875rem;">
+          <div>
+            <div style="font-weight:600;">Primary: James Thompson (Son)</div>
+            <div style="color:var(--text-light);">📞 07700 000 001</div>
+          </div>
+          <div>
+            <div style="font-weight:600;">Secondary: Helen Morris (Daughter)</div>
+            <div style="color:var(--text-light);">📞 07700 000 002</div>
+          </div>
+          <div style="border-top:1px solid var(--border); padding-top:10px;">
+            <div style="font-weight:600; color:var(--primary);">Iris Care Coordinator</div>
+            <div style="color:var(--text-light);">📞 07369 206962 (24/7)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MESSAGES TAB ===== -->
+<div class="portal-section" id="tab-messages">
+  <div class="container" style="padding-top:40px; padding-bottom:60px; max-width:760px;">
+    <h2 style="margin-bottom:8px;">Messages</h2>
+    <p style="color:var(--text-light); margin-bottom:28px;">Direct messaging with Margaret's care team.</p>
+
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:12px;">
+        <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">SD</div>
+        <div>
+          <div style="font-weight:700; font-size:0.95rem;">Sarah Davies — Lead Carer</div>
+          <div style="font-size:0.78rem; color:var(--secondary);">● Online</div>
+        </div>
+      </div>
+      <div class="message-thread" id="message-thread">
+        <div style="align-self:flex-start;">
+          <div class="message-meta">Sarah Davies · Mon 12 Jun, 11:30am</div>
+          <div class="message-bubble received">Hi James! Just wanted to let you know Margaret was in great spirits this morning. She mentioned your visit on Tuesday — she's really looking forward to it! 😊</div>
+        </div>
+        <div style="align-self:flex-end;">
+          <div class="message-meta" style="text-align:right;">You · Mon 12 Jun, 12:15pm</div>
+          <div class="message-bubble sent">Thanks Sarah! Yes, we'll be there around 2pm on Tuesday. Is there anything she needs — should we bring anything?</div>
+        </div>
+        <div style="align-self:flex-start;">
+          <div class="message-meta">Sarah Davies · Mon 12 Jun, 12:40pm</div>
+          <div class="message-bubble received">She mentioned she's nearly out of her favourite biscuits (Digestives!) and would love some flowers for the garden. But honestly she'll just be thrilled to see you. 🌸</div>
+        </div>
+        <div style="align-self:flex-start; margin-top:8px;">
+          <div class="message-meta">Lisa Hargreaves (Coordinator) · Thu 14 Jun, 9:00am</div>
+          <div class="message-bubble received" style="background:var(--accent-light); border-color:var(--accent);">Hi James, just a reminder that Margaret's quarterly care review is coming up on 28 June. We'll give you a call to confirm the time. Please let us know if you'd like to join the review call. 📋</div>
+        </div>
+      </div>
+      <div class="message-input-row">
+        <input class="form-input" id="msg-input" type="text" placeholder="Type a message to your care team…" style="flex:1;" onkeydown="if(event.key==='Enter'){sendMessage();}" />
+        <button class="btn btn-primary btn-sm" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== WELLBEING TAB ===== -->
+<div class="portal-section" id="tab-wellbeing">
+  <div class="container" style="padding-top:40px; padding-bottom:60px; max-width:860px;">
+    <h2 style="margin-bottom:8px;">Wellbeing Tracker</h2>
+    <p style="color:var(--text-light); margin-bottom:32px;">Carers record Margaret's mood, appetite and activity during each visit.</p>
+
+    <!-- This week -->
+    <div class="card" style="padding:32px; margin-bottom:28px;">
+      <h3 style="margin-bottom:24px;">This Week's Mood Log</h3>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin-bottom:24px;">
+        <div style="text-align:center; flex:1; min-width:80px;">
+          <div style="font-size:2rem; margin-bottom:6px;">😄</div>
+          <div style="font-size:0.78rem; color:var(--text-light);">Mon<br>Morning</div>
+        </div>
+        <div style="text-align:center; flex:1; min-width:80px;">
+          <div style="font-size:2rem; margin-bottom:6px;">😊</div>
+          <div style="font-size:0.78rem; color:var(--text-light);">Tue<br>Afternoon</div>
+        </div>
+        <div style="text-align:center; flex:1; min-width:80px;">
+          <div style="font-size:2rem; opacity:0.3; margin-bottom:6px;">—</div>
+          <div style="font-size:0.78rem; color:var(--text-light);">Wed<br>No visit</div>
+        </div>
+        <div style="text-align:center; flex:1; min-width:80px;">
+          <div style="font-size:2rem; margin-bottom:6px;">😄</div>
+          <div style="font-size:0.78rem; color:var(--text-light);">Thu<br>Morning</div>
+        </div>
+        <div style="text-align:center; flex:1; min-width:80px;">
+          <div style="font-size:2rem; margin-bottom:6px;">😊</div>
+          <div style="font-size:0.78rem; color:var(--text-light);">Fri<br>Morning</div>
+        </div>
+        <div style="text-align:center; flex:1; min-width:80px;">
+          <div style="font-size:2rem; opacity:0.3; margin-bottom:6px;">—</div>
+          <div style="font-size:0.78rem; color:var(--text-light);">Sat<br>No visit</div>
+        </div>
+        <div style="text-align:center; flex:1; min-width:80px;">
+          <div style="font-size:2rem; opacity:0.3; margin-bottom:6px;">—</div>
+          <div style="font-size:0.78rem; color:var(--text-light);">Sun<br>No visit</div>
+        </div>
+      </div>
+      <div style="background:var(--secondary-light); border-radius:var(--radius-md); padding:16px; font-size:0.875rem; color:#065F46;">
+        <strong>Overall trend:</strong> Margaret has had a consistently positive week. Carers note good appetite, regular activity and cheerful engagement. No concerns flagged.
+      </div>
+    </div>
+
+    <!-- Progress bars -->
+    <div class="grid-2" style="gap:24px;">
+      <div class="card" style="padding:28px;">
+        <h4 style="margin-bottom:20px;">This Month's Overview</h4>
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div>
+            <div class="flex-between" style="margin-bottom:6px; font-size:0.875rem;"><span>😄 Happy</span><span style="font-weight:700; color:var(--secondary);">68%</span></div>
+            <div style="height:8px; background:var(--border); border-radius:100px;"><div style="width:68%; height:100%; background:var(--secondary); border-radius:100px;"></div></div>
+          </div>
+          <div>
+            <div class="flex-between" style="margin-bottom:6px; font-size:0.875rem;"><span>😊 Content</span><span style="font-weight:700; color:var(--primary);">24%</span></div>
+            <div style="height:8px; background:var(--border); border-radius:100px;"><div style="width:24%; height:100%; background:var(--primary); border-radius:100px;"></div></div>
+          </div>
+          <div>
+            <div class="flex-between" style="margin-bottom:6px; font-size:0.875rem;"><span>😐 Neutral</span><span style="font-weight:700; color:var(--accent);">8%</span></div>
+            <div style="height:8px; background:var(--border); border-radius:100px;"><div style="width:8%; height:100%; background:var(--accent); border-radius:100px;"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="padding:28px;">
+        <h4 style="margin-bottom:20px;">Medication Adherence</h4>
+        <div style="text-align:center; margin-bottom:16px;">
+          <div style="font-size:3rem; font-weight:800; color:var(--secondary); font-family:var(--font-heading);">100%</div>
+          <div style="font-size:0.85rem; color:var(--text-light);">This month — all 30 doses administered</div>
+        </div>
+        <div style="background:var(--secondary-light); border-radius:var(--radius-sm); padding:12px; font-size:0.82rem; color:#065F46; text-align:center;">
+          ✅ No missed doses in the past 90 days
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DOCUMENTS TAB ===== -->
+<div class="portal-section" id="tab-documents">
+  <div class="container" style="padding-top:40px; padding-bottom:60px; max-width:760px;">
+    <h2 style="margin-bottom:8px;">Documents</h2>
+    <p style="color:var(--text-light); margin-bottom:32px;">Care plans, assessments and correspondence — securely stored.</p>
+
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div style="padding:20px 28px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+        <h4>All Documents</h4>
+        <span style="font-size:0.82rem; color:var(--text-light);">5 documents</span>
+      </div>
+      <div>
+        <div style="padding:18px 28px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:16px;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:44px;height:44px;background:var(--primary-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">📋</div>
+            <div>
+              <div style="font-weight:600; font-size:0.9rem;">Care Plan — March 2025 (current)</div>
+              <div style="font-size:0.8rem; color:var(--text-light);">PDF · 3 pages · Uploaded 12 Mar 2025</div>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm">Download</button>
+        </div>
+        <div style="padding:18px 28px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:16px;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:44px;height:44px;background:var(--secondary-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🏥</div>
+            <div>
+              <div style="font-weight:600; font-size:0.9rem;">Hospital Discharge Summary</div>
+              <div style="font-size:0.8rem; color:var(--text-light);">PDF · 2 pages · Uploaded 8 Jan 2025</div>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm">Download</button>
+        </div>
+        <div style="padding:18px 28px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:16px;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:44px;height:44px;background:var(--accent-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">📊</div>
+            <div>
+              <div style="font-weight:600; font-size:0.9rem;">Needs Assessment — December 2024</div>
+              <div style="font-size:0.8rem; color:var(--text-light);">PDF · 6 pages · Uploaded 5 Dec 2024</div>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm">Download</button>
+        </div>
+        <div style="padding:18px 28px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:16px;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:44px;height:44px;background:#EDE9FE;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">✉</div>
+            <div>
+              <div style="font-weight:600; font-size:0.9rem;">Letter to GP — January 2025</div>
+              <div style="font-size:0.8rem; color:var(--text-light);">PDF · 1 page · Uploaded 15 Jan 2025</div>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm">Download</button>
+        </div>
+        <div style="padding:18px 28px; display:flex; align-items:center; justify-content:space-between; gap:16px;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:44px;height:44px;background:var(--secondary-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">📄</div>
+            <div>
+              <div style="font-weight:600; font-size:0.9rem;">Service Agreement</div>
+              <div style="font-size:0.8rem; color:var(--text-light);">PDF · 4 pages · Uploaded 5 Dec 2024</div>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm">Download</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end #portal-content -->
+
+<button class="chat-float">💬</button>
+<div class="chat-bubble">
+  <button class="chat-close">✕</button>
+  <h4>👋 Need support?</h4>
+  <p>Call our team 24/7.</p>
+  <a href="tel:07369206962" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">📞 07369 206962</a>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  function doLogin(e) {
+    e.preventDefault();
+    const btn = document.getElementById('login-btn');
+    btn.textContent = 'Signing in…'; btn.disabled = true;
+    setTimeout(() => {
+      document.getElementById('login-overlay').style.display = 'none';
+      document.getElementById('portal-content').style.display = 'block';
+      initNav();
+      initAnimations();
+      initFAQ();
+      initChat();
+    }, 1200);
+  }
+
+  function doLogout() {
+    document.getElementById('portal-content').style.display = 'none';
+    document.getElementById('login-overlay').style.display = 'flex';
+    document.getElementById('login-btn').textContent = 'Sign In to Portal';
+    document.getElementById('login-btn').disabled = false;
+    document.getElementById('login-email').value = '';
+    document.getElementById('login-pass').value = '';
+  }
+
+  function switchPortalTab(btn, tab) {
+    document.querySelectorAll('.portal-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.portal-section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    const section = document.getElementById('tab-' + tab);
+    if (section) section.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('msg-input');
+    const thread = document.getElementById('message-thread');
+    if (!input.value.trim()) return;
+
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
+
+    const wrapper = document.createElement('div');
+    wrapper.style.alignSelf = 'flex-end';
+    wrapper.innerHTML = `
+      <div class="message-meta" style="text-align:right;">You · Just now</div>
+      <div class="message-bubble sent">${input.value}</div>
+    `;
+    thread.appendChild(wrapper);
+    input.value = '';
+    thread.scrollTop = thread.scrollHeight;
+
+    // Simulated reply
+    setTimeout(() => {
+      const reply = document.createElement('div');
+      reply.style.alignSelf = 'flex-start';
+      reply.innerHTML = `
+        <div class="message-meta">Sarah Davies · Just now</div>
+        <div class="message-bubble received">Thanks for getting in touch! I'll look into that and get back to you shortly. 🌸</div>
+      `;
+      thread.appendChild(reply);
+      thread.scrollTop = thread.scrollHeight;
+    }, 2000);
+  }
+</script>
+</body>
+</html>

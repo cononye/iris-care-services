@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Care Needs Assessment — Iris Care Services</title>
+  <meta name="description" content="Take our free 5-minute care needs assessment to find the right care for your loved one." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .assessment-wrapper {
+      max-width: 720px; margin: 0 auto;
+    }
+    .step-header { text-align: center; margin-bottom: 36px; }
+    .step-header .emoji { font-size: 3rem; margin-bottom: 12px; }
+    .step-header h2 { font-size: 1.75rem; margin-bottom: 8px; }
+    .step-header p  { color: var(--text-light); }
+    .nav-buttons {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 36px; gap: 16px;
+    }
+    .nav-buttons .btn { min-width: 140px; justify-content: center; }
+    .option-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0; }
+    @media (max-width: 600px) { .option-grid-3 { grid-template-columns: 1fr 1fr; } }
+    .scale-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; margin: 24px 0; }
+    .scale-card {
+      border: 2px solid var(--border); border-radius: var(--radius-md);
+      padding: 14px 8px; cursor: pointer; text-align: center;
+      transition: all var(--transition); background: white;
+    }
+    .scale-card:hover { border-color: var(--primary); background: var(--primary-light); }
+    .scale-card.selected { border-color: var(--primary); background: var(--primary-light); }
+    .scale-card .num { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .scale-card .lbl { font-size: 0.72rem; color: var(--text-light); margin-top: 4px; }
+    .checkbox-option {
+      display: flex; align-items: center; gap: 14px;
+      border: 1.5px solid var(--border); border-radius: var(--radius-md);
+      padding: 16px 20px; cursor: pointer; transition: all var(--transition);
+      background: white;
+    }
+    .checkbox-option:hover { border-color: var(--primary); background: var(--primary-light); }
+    .checkbox-option.selected { border-color: var(--primary); background: var(--primary-light); }
+    .checkbox-box {
+      width: 22px; height: 22px; border-radius: 6px;
+      border: 2px solid var(--border); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+    .checkbox-option.selected .checkbox-box {
+      background: var(--primary); border-color: var(--primary); color: white; font-size: 0.7rem;
+    }
+    #step-5 { text-align: center; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🌸</div>
+      Iris Care Services
+    </a>
+    <div class="nav-links">
+      <a href="index.html"         class="nav-link">Home</a>
+      <a href="services.html"      class="nav-link">Services</a>
+      <a href="assessment.html"    class="nav-link active">Care Assessment</a>
+      <a href="family-portal.html" class="nav-link">Family Portal</a>
+      <a href="careers.html"       class="nav-link">Careers</a>
+      <a href="contact.html"       class="nav-link">Contact</a>
+    </div>
+    <a href="contact.html" class="btn btn-primary btn-sm nav-cta">Get Started</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html"         class="nav-link">Home</a>
+  <a href="services.html"      class="nav-link">Services</a>
+  <a href="assessment.html"    class="nav-link">Care Assessment</a>
+  <a href="family-portal.html" class="nav-link">Family Portal</a>
+  <a href="careers.html"       class="nav-link">Careers</a>
+  <a href="contact.html"       class="nav-link">Contact</a>
+  <a href="contact.html" class="btn btn-primary">Get Started</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> <span>›</span> <span>Care Assessment</span>
+    </div>
+    <h1>Free Care Needs Assessment</h1>
+    <p>Answer 5 short questions and receive a personalised care recommendation — takes under 5 minutes.</p>
+  </div>
+</div>
+
+<!-- ASSESSMENT BODY -->
+<section class="section">
+  <div class="container">
+    <div class="assessment-wrapper">
+
+      <!-- Progress -->
+      <div class="progress-container">
+        <div class="progress-label">
+          <span>Step <span class="progress-current">1</span> of 5</span>
+          <span id="progress-pct">0% complete</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- STEP 1: Who needs care? -->
+      <div class="assessment-step-panel" id="step-1">
+        <div class="step-header">
+          <div class="emoji">👤</div>
+          <h2>Who are you looking for care for?</h2>
+          <p>This helps us tailor the right care options for your situation.</p>
+        </div>
+        <div class="option-grid">
+          <div class="option-card" onclick="AssessmentApp.selectOption(this); AssessmentApp.setSingle('step1', this.querySelector('h4').textContent)">
+            <div class="icon">👴</div>
+            <h4>My parent or relative</h4>
+            <p>A family member who needs support</p>
+          </div>
+          <div class="option-card" onclick="AssessmentApp.selectOption(this); AssessmentApp.setSingle('step1', this.querySelector('h4').textContent)">
+            <div class="icon">👫</div>
+            <h4>My partner or spouse</h4>
+            <p>My husband, wife or partner</p>
+          </div>
+          <div class="option-card" onclick="AssessmentApp.selectOption(this); AssessmentApp.setSingle('step1', this.querySelector('h4').textContent)">
+            <div class="icon">🙋</div>
+            <h4>Myself</h4>
+            <p>I'm looking for care for myself</p>
+          </div>
+          <div class="option-card" onclick="AssessmentApp.selectOption(this); AssessmentApp.setSingle('step1', this.querySelector('h4').textContent)">
+            <div class="icon">👥</div>
+            <h4>A friend or neighbour</h4>
+            <p>Someone else I'm helping</p>
+          </div>
+        </div>
+        <div class="nav-buttons">
+          <div></div>
+          <button class="btn btn-primary" onclick="AssessmentApp.next()">Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Type of care needed -->
+      <div class="assessment-step-panel hidden" id="step-2">
+        <div class="step-header">
+          <div class="emoji">💙</div>
+          <h2>What type of care is needed?</h2>
+          <p>Select the option that best describes the situation.</p>
+        </div>
+        <div class="option-grid">
+          <div class="option-card" onclick="AssessmentApp.selectOption(this)">
+            <div class="icon">🏠</div>
+            <h4>Help with daily tasks</h4>
+            <p>Bathing, dressing, meals, medication</p>
+          </div>
+          <div class="option-card" onclick="AssessmentApp.selectOption(this)">
+            <div class="icon">🧠</div>
+            <h4>Memory &amp; Dementia Care</h4>
+            <p>Specialist support for cognitive conditions</p>
+          </div>
+          <div class="option-card" onclick="AssessmentApp.selectOption(this)">
+            <div class="icon">🤝</div>
+            <h4>Companionship only</h4>
+            <p>Social visits, outings, conversation</p>
+          </div>
+          <div class="option-card" onclick="AssessmentApp.selectOption(this)">
+            <div class="icon">🏡</div>
+            <h4>Full-time / Live-in care</h4>
+            <p>Round-the-clock, comprehensive support</p>
+          </div>
+        </div>
+        <div class="nav-buttons">
+          <button class="btn btn-secondary" onclick="AssessmentApp.prev()">← Back</button>
+          <button class="btn btn-primary" onclick="AssessmentApp.next()">Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Specific needs (multi-select) -->
+      <div class="assessment-step-panel hidden" id="step-3">
+        <div class="step-header">
+          <div class="emoji">📋</div>
+          <h2>Which of these apply? <span style="font-size:0.9rem; font-weight:400; color:var(--text-light);">(select all that apply)</span></h2>
+          <p>This helps us match the right carer skills to your needs.</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px; margin:24px 0;">
+          <div class="checkbox-option" data-multi="true" onclick="AssessmentApp.toggleCheck(this)">
+            <div class="checkbox-box">✓</div>
+            <div>
+              <div style="font-weight:600; font-size:0.95rem;">Medication management</div>
+              <div style="font-size:0.82rem; color:var(--text-light);">Prompting or administering medications</div>
+            </div>
+          </div>
+          <div class="checkbox-option" data-multi="true" onclick="AssessmentApp.toggleCheck(this)">
+            <div class="checkbox-box">✓</div>
+            <div>
+              <div style="font-weight:600; font-size:0.95rem;">Mobility support</div>
+              <div style="font-size:0.82rem; color:var(--text-light);">Help with moving around, transfers, walking</div>
+            </div>
+          </div>
+          <div class="checkbox-option" data-multi="true" onclick="AssessmentApp.toggleCheck(this)">
+            <div class="checkbox-box">✓</div>
+            <div>
+              <div style="font-weight:600; font-size:0.95rem;">Meal preparation</div>
+              <div style="font-size:0.82rem; color:var(--text-light);">Cooking, nutrition, dietary requirements</div>
+            </div>
+          </div>
+          <div class="checkbox-option" data-multi="true" onclick="AssessmentApp.toggleCheck(this)">
+            <div class="checkbox-box">✓</div>
+            <div>
+              <div style="font-weight:600; font-size:0.95rem;">Overnight care</div>
+              <div style="font-size:0.82rem; color:var(--text-light);">Support required during the night</div>
+            </div>
+          </div>
+          <div class="checkbox-option" data-multi="true" onclick="AssessmentApp.toggleCheck(this)">
+            <div class="checkbox-box">✓</div>
+            <div>
+              <div style="font-weight:600; font-size:0.95rem;">Hospital discharge support</div>
+              <div style="font-size:0.82rem; color:var(--text-light);">Care following a hospital stay</div>
+            </div>
+          </div>
+          <div class="checkbox-option" data-multi="true" onclick="AssessmentApp.toggleCheck(this)">
+            <div class="checkbox-box">✓</div>
+            <div>
+              <div style="font-weight:600; font-size:0.95rem;">Carer respite</div>
+              <div style="font-size:0.82rem; color:var(--text-light);">Support while the main carer takes a break</div>
+            </div>
+          </div>
+        </div>
+        <div class="nav-buttons">
+          <button class="btn btn-secondary" onclick="AssessmentApp.prev()">← Back</button>
+          <button class="btn btn-primary" onclick="AssessmentApp.next()">Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Urgency -->
+      <div class="assessment-step-panel hidden" id="step-4">
+        <div class="step-header">
+          <div class="emoji">⏰</div>
+          <h2>How urgently is care needed?</h2>
+          <p>We can often start care within 48 hours for urgent situations.</p>
+        </div>
+        <div class="option-grid">
+          <div class="option-card" onclick="AssessmentApp.selectOption(this)">
+            <div class="icon">🚨</div>
+            <h4>Immediately</h4>
+            <p>Care needed within 1–2 days</p>
+          </div>
+          <div class="option-card" onclick="AssessmentApp.selectOption(this)">
+            <div class="icon">📅</div>
+            <h4>Within a week</h4>
+            <p>Soon but not an emergency</p>
+          </div>
+          <div class="option-card" onclick="AssessmentApp.selectOption(this)">
+            <div class="icon">🗓️</div>
+            <h4>Within a month</h4>
+            <p>Planning ahead for future needs</p>
+          </div>
+          <div class="option-card" onclick="AssessmentApp.selectOption(this)">
+            <div class="icon">🤔</div>
+            <h4>Just researching</h4>
+            <p>Exploring options for the future</p>
+          </div>
+        </div>
+        <div class="nav-buttons">
+          <button class="btn btn-secondary" onclick="AssessmentApp.prev()">← Back</button>
+          <button class="btn btn-accent" onclick="AssessmentApp.submit()">See My Recommendation →</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: Results -->
+      <div class="assessment-step-panel hidden" id="step-5">
+        <div class="result-card" id="recommendation">
+          <!-- Populated by JS -->
+        </div>
+
+        <div style="margin-top:48px;">
+          <h3 style="text-align:center; margin-bottom:24px;">What Happens Next?</h3>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+            <div class="card" style="text-align:center; padding:24px;">
+              <div style="font-size:2rem; margin-bottom:12px;">📞</div>
+              <h4 style="margin-bottom:8px;">1. We call you</h4>
+              <p style="font-size:0.85rem;">Within 2 hours during office hours</p>
+            </div>
+            <div class="card" style="text-align:center; padding:24px;">
+              <div style="font-size:2rem; margin-bottom:12px;">🏠</div>
+              <h4 style="margin-bottom:8px;">2. Home visit</h4>
+              <p style="font-size:0.85rem;">Free, no-obligation assessment at your home</p>
+            </div>
+            <div class="card" style="text-align:center; padding:24px;">
+              <div style="font-size:2rem; margin-bottom:12px;">✅</div>
+              <h4 style="margin-bottom:8px;">3. Care begins</h4>
+              <p style="font-size:0.85rem;">Care plan agreed and carer matched within days</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:40px; background:var(--bg-light); border-radius:var(--radius-lg); padding:32px;">
+          <h3 style="margin-bottom:24px; text-align:center;">Leave Your Details for a Follow-up</h3>
+          <form onsubmit="handleAssessmentContact(event)">
+            <div class="grid-2" style="gap:16px;">
+              <div class="form-group">
+                <label class="form-label">Your Name *</label>
+                <input class="form-input" type="text" placeholder="e.g. Jane Smith" required />
+                <div class="form-error" style="display:none;">Required</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number *</label>
+                <input class="form-input" type="tel" placeholder="07xxx xxxxxx" required />
+                <div class="form-error" style="display:none;">Required</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input class="form-input" type="email" placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Best time to call</label>
+              <select class="form-select">
+                <option>Morning (8am–12pm)</option>
+                <option>Afternoon (12pm–5pm)</option>
+                <option>Evening (5pm–7pm)</option>
+                <option>Any time</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:16px;">
+              Request a Callback
+            </button>
+          </form>
+        </div>
+
+        <div style="text-align:center; margin-top:24px;">
+          <button onclick="location.reload()" class="btn btn-secondary btn-sm">Start Again</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none; padding-top:0;">
+      <div>© 2025 Iris Care Services Ltd.</div>
+      <div class="footer-certs">
+        <span class="cert-badge">CQC Regulated</span>
+        <span class="cert-badge">ICO Registered</span>
+        <span class="cert-badge">Skills for Care</span>
+      </div>
+      <div><a href="index.html" style="color:rgba(255,255,255,0.5);">← Back to Home</a></div>
+    </div>
+  </div>
+</footer>
+
+<button class="chat-float" aria-label="Chat">💬</button>
+<div class="chat-bubble">
+  <button class="chat-close">✕</button>
+  <h4>👋 Need help with the assessment?</h4>
+  <p>Call us and we'll walk through it together.</p>
+  <a href="tel:07369206962" class="btn btn-primary btn-sm" style="width:100%; justify-content:center;">📞 07369 206962</a>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  // Extend AssessmentApp with multi-checkbox support
+  AssessmentApp.setSingle = function(key, val) {
+    this.answers[key] = val;
+  };
+  AssessmentApp.toggleCheck = function(el) {
+    el.classList.toggle('selected');
+  };
+
+  // Update progress percentage text
+  const origUpdateProgress = AssessmentApp.updateProgress.bind(AssessmentApp);
+  AssessmentApp.updateProgress = function() {
+    origUpdateProgress();
+    const pct = Math.round(((this.current - 1) / (this.total - 1)) * 100);
+    const el = document.getElementById('progress-pct');
+    if (el) el.textContent = pct + '% complete';
+  };
+
+  AssessmentApp.init();
+
+  function handleAssessmentContact(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Sending…'; btn.disabled = true;
+    setTimeout(() => {
+      form.innerHTML = '<div class="form-success">✅ Great! We\'ll call you back within 2 hours. Thank you for trusting Iris Care Services.</div>';
+    }, 1400);
+  }
+</script>
+</body>
+</html>

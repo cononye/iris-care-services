@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers — Iris Care Services</title>
+  <meta name="description" content="Join the Iris Care Services team. We're hiring care assistants, senior carers and care coordinators in Hemel Hempstead, Hertfordshire." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .benefit-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 24px;
+      text-align: center; transition: all var(--transition);
+    }
+    .benefit-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .benefit-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .benefit-card h4 { margin-bottom: 6px; font-size: 1rem; }
+    .benefit-card p { font-size: 0.85rem; color: var(--text-light); }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      z-index: 2000; display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .modal-box {
+      background: white; border-radius: var(--radius-xl);
+      padding: 40px; max-width: 600px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 20px;
+      background: none; border: none; font-size: 1.5rem; cursor: pointer;
+      color: var(--text-light); transition: color var(--transition);
+    }
+    .modal-close:hover { color: var(--text-dark); }
+    .job-type-badge {
+      display: inline-block; padding: 4px 12px; border-radius: 100px;
+      font-size: 0.78rem; font-weight: 600;
+    }
+    .badge-full { background: var(--primary-light); color: var(--primary); }
+    .badge-part { background: var(--secondary-light); color: #065F46; }
+    .badge-bank { background: var(--accent-light); color: #92400E; }
+    .filter-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; align-items: center; }
+    .filter-btn {
+      padding: 8px 18px; border-radius: 100px; border: 2px solid var(--border);
+      background: white; font-weight: 600; font-size: 0.82rem; cursor: pointer;
+      transition: all var(--transition); color: var(--text-mid);
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--primary); border-color: var(--primary); color: white; }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🌸</div>Iris Care Services</a>
+    <div class="nav-links">
+      <a href="index.html"         class="nav-link">Home</a>
+      <a href="services.html"      class="nav-link">Services</a>
+      <a href="assessment.html"    class="nav-link">Care Assessment</a>
+      <a href="family-portal.html" class="nav-link">Family Portal</a>
+      <a href="careers.html"       class="nav-link active">Careers</a>
+      <a href="contact.html"       class="nav-link">Contact</a>
+    </div>
+    <a href="contact.html" class="btn btn-primary btn-sm nav-cta">Get Started</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html" class="nav-link">Home</a>
+  <a href="services.html" class="nav-link">Services</a>
+  <a href="assessment.html" class="nav-link">Care Assessment</a>
+  <a href="family-portal.html" class="nav-link">Family Portal</a>
+  <a href="careers.html" class="nav-link">Careers</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+  <a href="contact.html" class="btn btn-primary">Get Started</a>
+</div>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> <span>›</span> <span>Careers</span></div>
+    <h1>Join Our Caring Team</h1>
+    <p>Make a real difference in people's lives. We're looking for compassionate individuals to join the Iris Care family.</p>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-header centered animate-fade-up" style="margin-bottom:48px;">
+      <div class="section-label">❤️ Why Work With Us</div>
+      <h2>We Invest in Our People</h2>
+      <p>We believe happy, well-supported carers provide better care. Here's what we offer.</p>
+    </div>
+    <div class="grid-4">
+      <div class="benefit-card animate-fade-up">
+        <div class="benefit-icon">💷</div>
+        <h4>Competitive Pay</h4>
+        <p>Above minimum wage from day one, with pay reviews every 6 months</p>
+      </div>
+      <div class="benefit-card animate-fade-up">
+        <div class="benefit-icon">🎓</div>
+        <h4>Paid Training</h4>
+        <p>Fully funded induction and ongoing professional development</p>
+      </div>
+      <div class="benefit-card animate-fade-up">
+        <div class="benefit-icon">⏰</div>
+        <h4>Flexible Hours</h4>
+        <p>Full-time, part-time and bank shifts to fit your lifestyle</p>
+      </div>
+      <div class="benefit-card animate-fade-up">
+        <div class="benefit-icon">📈</div>
+        <h4>Career Progression</h4>
+        <p>Clear pathways from care assistant to senior carer to coordinator</p>
+      </div>
+      <div class="benefit-card animate-fade-up">
+        <div class="benefit-icon">🚗</div>
+        <h4>Mileage Allowance</h4>
+        <p>45p/mile reimbursement for travel between clients</p>
+      </div>
+      <div class="benefit-card animate-fade-up">
+        <div class="benefit-icon">🤝</div>
+        <h4>Supportive Team</h4>
+        <p>24/7 on-call support from our coordination team</p>
+      </div>
+      <div class="benefit-card animate-fade-up">
+        <div class="benefit-icon">🏥</div>
+        <h4>Employee Wellbeing</h4>
+        <p>Access to free confidential counselling and wellbeing support</p>
+      </div>
+      <div class="benefit-card animate-fade-up">
+        <div class="benefit-icon">🌟</div>
+        <h4>Recognition Scheme</h4>
+        <p>Monthly Carer of the Month awards and team celebrations</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOB LISTINGS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header animate-fade-up" style="margin-bottom:36px;">
+      <div class="section-label">💼 Open Positions</div>
+      <h2>Current Vacancies</h2>
+      <p>We currently have <strong>6 open roles</strong> across Hemel Hempstead and Hertfordshire.</p>
+    </div>
+
+    <div class="filter-row animate-fade-up">
+      <span style="font-weight:600; font-size:0.875rem; color:var(--text-mid);">Filter by:</span>
+      <button class="filter-btn active" onclick="filterJobs(this, 'all')">All Roles</button>
+      <button class="filter-btn" onclick="filterJobs(this, 'full')">Full-time</button>
+      <button class="filter-btn" onclick="filterJobs(this, 'part')">Part-time</button>
+      <button class="filter-btn" onclick="filterJobs(this, 'bank')">Bank Staff</button>
+    </div>
+
+    <div id="job-list" style="display:flex; flex-direction:column; gap:16px;">
+
+      <div class="job-card animate-fade-up" data-type="full" onclick="handleApply('Care Assistant – Full-time')">
+        <div class="job-info">
+          <div class="job-title">Care Assistant <span class="job-type-badge badge-full">Full-time</span></div>
+          <div class="job-meta">
+            <span class="job-tag">📍 Hemel Hempstead</span>
+            <span class="job-tag">💷 £11.50–£12.50/hr</span>
+            <span class="job-tag">⏰ 30–40 hrs/week</span>
+            <span class="job-tag">🚗 Driver required</span>
+          </div>
+          <div style="margin-top:10px; font-size:0.875rem; color:var(--text-mid);">Provide personal care, companionship and medication support to clients in their own homes. No experience necessary — full training provided.</div>
+        </div>
+        <div style="flex-shrink:0;">
+          <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); handleApply('Care Assistant – Full-time')">Apply Now →</button>
+        </div>
+      </div>
+
+      <div class="job-card animate-fade-up" data-type="part" onclick="handleApply('Care Assistant – Part-time')">
+        <div class="job-info">
+          <div class="job-title">Care Assistant <span class="job-type-badge badge-part">Part-time</span></div>
+          <div class="job-meta">
+            <span class="job-tag">📍 Berkhamsted / Tring</span>
+            <span class="job-tag">💷 £11.50–£12.50/hr</span>
+            <span class="job-tag">⏰ 16–25 hrs/week</span>
+            <span class="job-tag">🌙 Evenings &amp; weekends</span>
+          </div>
+          <div style="margin-top:10px; font-size:0.875rem; color:var(--text-mid);">Evening and weekend visits to support clients with personal care and medication. Ideal for those returning to work or studying.</div>
+        </div>
+        <div style="flex-shrink:0;">
+          <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); handleApply('Care Assistant – Part-time')">Apply Now →</button>
+        </div>
+      </div>
+
+      <div class="job-card animate-fade-up" data-type="full" onclick="handleApply('Senior Carer')">
+        <div class="job-info">
+          <div class="job-title">Senior Carer <span class="job-type-badge badge-full">Full-time</span></div>
+          <div class="job-meta">
+            <span class="job-tag">📍 Hemel Hempstead</span>
+            <span class="job-tag">💷 £13.00–£14.50/hr</span>
+            <span class="job-tag">⏰ 37.5 hrs/week</span>
+            <span class="job-tag">⭐ 2 yrs experience</span>
+          </div>
+          <div style="margin-top:10px; font-size:0.875rem; color:var(--text-mid);">Lead a small team of care assistants, conduct care plan reviews and provide mentorship. NVQ Level 3 or equivalent preferred.</div>
+        </div>
+        <div style="flex-shrink:0;">
+          <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); handleApply('Senior Carer')">Apply Now →</button>
+        </div>
+      </div>
+
+      <div class="job-card animate-fade-up" data-type="full" onclick="handleApply('Dementia Specialist Carer')">
+        <div class="job-info">
+          <div class="job-title">Dementia Specialist Carer <span class="job-type-badge badge-full">Full-time</span></div>
+          <div class="job-meta">
+            <span class="job-tag">📍 St Albans / Harpenden</span>
+            <span class="job-tag">💷 £13.50–£15.00/hr</span>
+            <span class="job-tag">⏰ 30–40 hrs/week</span>
+            <span class="job-tag">🧠 Dementia qualification</span>
+          </div>
+          <div style="margin-top:10px; font-size:0.875rem; color:var(--text-mid);">Provide specialist person-centred care for clients with dementia and Alzheimer's. City &amp; Guilds Level 3 dementia qualification required or willingness to train.</div>
+        </div>
+        <div style="flex-shrink:0;">
+          <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); handleApply('Dementia Specialist Carer')">Apply Now →</button>
+        </div>
+      </div>
+
+      <div class="job-card animate-fade-up" data-type="bank" onclick="handleApply('Bank Care Worker')">
+        <div class="job-info">
+          <div class="job-title">Bank Care Worker <span class="job-type-badge badge-bank">Bank Staff</span></div>
+          <div class="job-meta">
+            <span class="job-tag">📍 Hertfordshire-wide</span>
+            <span class="job-tag">💷 £12.00/hr</span>
+            <span class="job-tag">⏰ Flexible hours</span>
+            <span class="job-tag">📱 App-based scheduling</span>
+          </div>
+          <div style="margin-top:10px; font-size:0.875rem; color:var(--text-mid);">Flexible bank hours — choose the shifts you want via our scheduling app. Perfect alongside other commitments. No guaranteed hours, but consistent availability preferred.</div>
+        </div>
+        <div style="flex-shrink:0;">
+          <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); handleApply('Bank Care Worker')">Apply Now →</button>
+        </div>
+      </div>
+
+      <div class="job-card animate-fade-up" data-type="full" onclick="handleApply('Care Coordinator')">
+        <div class="job-info">
+          <div class="job-title">Care Coordinator <span class="job-type-badge badge-full">Full-time</span></div>
+          <div class="job-meta">
+            <span class="job-tag">📍 Hemel Hempstead (Office-based)</span>
+            <span class="job-tag">💷 £24,000–£28,000/yr</span>
+            <span class="job-tag">⏰ Mon–Fri, 8am–6pm</span>
+            <span class="job-tag">💻 Admin experience</span>
+          </div>
+          <div style="margin-top:10px; font-size:0.875rem; color:var(--text-mid);">Coordinate daily care schedules, liaise with clients and families, conduct assessments and manage the on-call rota. Care background preferred but not essential for the right candidate.</div>
+        </div>
+        <div style="flex-shrink:0;">
+          <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); handleApply('Care Coordinator')">Apply Now →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TEAM QUOTE -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="grid-2" style="gap:64px; align-items:center;">
+      <div class="animate-fade-up">
+        <div class="section-label">💬 From Our Team</div>
+        <h2 style="margin-bottom:24px;">"It's more than a job — it's a vocation"</h2>
+        <blockquote style="border-left:4px solid var(--primary); padding-left:24px; margin-bottom:24px;">
+          <p style="font-size:1.1rem; font-style:italic; color:var(--text-mid); line-height:1.8;">"I've worked in care for 12 years and Iris is by far the best employer I've had. They genuinely care about the carers as much as the clients. The training is excellent and I've progressed from care assistant to senior carer in 3 years."</p>
+          <footer style="margin-top:12px; font-weight:600; color:var(--text-dark);">— Lisa M., Senior Carer, 4 years with Iris</footer>
+        </blockquote>
+        <a href="#job-list" class="btn btn-primary">View Open Roles →</a>
+      </div>
+      <div class="animate-fade-up">
+        <div style="background:linear-gradient(135deg,#E0F2FE,#BAE6FD); border-radius:var(--radius-xl); padding:40px; text-align:center;">
+          <div style="font-size:5rem; margin-bottom:20px;">🌸</div>
+          <h3 style="margin-bottom:16px;">No experience? No problem.</h3>
+          <p style="margin-bottom:24px;">We provide a comprehensive paid induction programme and ongoing training. What matters most is having the right values: compassion, reliability and a genuine desire to help others.</p>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; align-items:center; gap:10px; font-size:0.875rem;">
+              <span style="color:var(--secondary); font-weight:700;">✓</span> Full paid induction training
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; font-size:0.875rem;">
+              <span style="color:var(--secondary); font-weight:700;">✓</span> DBS check funded by us
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; font-size:0.875rem;">
+              <span style="color:var(--secondary); font-weight:700;">✓</span> Shadow shifts with experienced carers
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; font-size:0.875rem;">
+              <span style="color:var(--secondary); font-weight:700;">✓</span> Ongoing mentorship and support
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATION MODAL -->
+<div class="modal-overlay hidden" id="apply-modal" onclick="closeApplyModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeApplyModal()">✕</button>
+    <div style="font-size:2.5rem; margin-bottom:8px;">📝</div>
+    <h2 style="margin-bottom:4px;">Apply for Role</h2>
+    <p id="apply-job-title" style="color:var(--primary); font-weight:600; margin-bottom:28px;"></p>
+
+    <form onsubmit="handleApplicationForm(event)">
+      <div class="grid-2" style="gap:16px;">
+        <div class="form-group">
+          <label class="form-label">First Name *</label>
+          <input class="form-input" type="text" placeholder="Jane" required />
+          <div class="form-error" style="display:none;">Required</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name *</label>
+          <input class="form-input" type="text" placeholder="Smith" required />
+          <div class="form-error" style="display:none;">Required</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address *</label>
+        <input class="form-input" type="email" placeholder="jane@example.com" required />
+        <div class="form-error" style="display:none;">Required</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number *</label>
+        <input class="form-input" type="tel" placeholder="07xxx xxxxxx" required />
+        <div class="form-error" style="display:none;">Required</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Do you have a full UK driving licence?</label>
+        <select class="form-select">
+          <option>Yes — with own vehicle</option>
+          <option>Yes — no vehicle currently</option>
+          <option>No</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Relevant experience (if any)</label>
+        <textarea class="form-textarea" placeholder="Tell us about any care or relevant experience. Don't worry if you're new to care!" style="min-height:100px;"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Why do you want to work in care?</label>
+        <textarea class="form-textarea" placeholder="We'd love to know what motivates you..." style="min-height:100px;"></textarea>
+      </div>
+      <div style="display:flex; align-items:flex-start; gap:12px; margin-bottom:24px; font-size:0.85rem; color:var(--text-mid);">
+        <input type="checkbox" id="consent" style="margin-top:3px; width:auto; flex-shrink:0;" />
+        <label for="consent">I consent to Iris Care Services processing my personal data to consider my application, in line with the <a href="#" style="color:var(--primary);">Privacy Policy</a>.</label>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:16px; font-size:1rem;">Submit Application</button>
+    </form>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none; padding-top:0;">
+      <div>© 2025 Iris Care Services Ltd.</div>
+      <div class="footer-certs">
+        <span class="cert-badge">CQC Regulated</span>
+        <span class="cert-badge">Skills for Care</span>
+      </div>
+      <div style="display:flex; gap:16px;">
+        <a href="index.html" style="color:rgba(255,255,255,0.5);">Home</a>
+        <a href="contact.html" style="color:rgba(255,255,255,0.5);">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="chat-float">💬</button>
+<div class="chat-bubble">
+  <button class="chat-close">✕</button>
+  <h4>👋 Questions about a role?</h4>
+  <p>Call or email our recruitment team.</p>
+  <a href="tel:07369206962" class="btn btn-primary btn-sm" style="width:100%; justify-content:center; margin-bottom:8px;">📞 07369 206962</a>
+  <a href="mailto:info@iriscareservices.co.uk" class="btn btn-secondary btn-sm" style="width:100%; justify-content:center;">✉ Email Us</a>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  function filterJobs(btn, type) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#job-list .job-card').forEach(card => {
+      if (type === 'all' || card.dataset.type === type) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+</html>

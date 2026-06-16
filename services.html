@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Services — Iris Care Services</title>
+  <meta name="description" content="Personalised home care services: personal care, dementia & Alzheimer's care, companionship and live-in care. CQC regulated. Hemel Hempstead, Hertfordshire." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .service-detail {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .service-detail:last-of-type { border-bottom: none; }
+    .service-feature-list { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+    .service-feature {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.95rem; color: var(--text-mid);
+    }
+    .service-feature::before {
+      content: '✓'; width: 24px; height: 24px;
+      background: var(--secondary-light); color: var(--secondary);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.75rem; flex-shrink: 0;
+    }
+    .estimator-box {
+      background: var(--bg-light); border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl); padding: 40px; position: sticky; top: 100px;
+    }
+    .slider-group { margin-bottom: 24px; }
+    .slider-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 600; font-size: 0.875rem; }
+    .slider-val { color: var(--primary); }
+    input[type="range"] {
+      width: 100%; -webkit-appearance: none;
+      height: 6px; border-radius: 3px;
+      background: linear-gradient(to right, var(--primary) 0%, var(--border) 0%);
+      outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 20px; height: 20px;
+      border-radius: 50%; background: var(--primary); cursor: pointer;
+      border: 3px solid white; box-shadow: var(--shadow-sm);
+    }
+    .plan-card {
+      border: 2px solid var(--border); border-radius: var(--radius-lg);
+      padding: 28px; transition: all var(--transition); position: relative;
+    }
+    .plan-card.featured {
+      border-color: var(--primary);
+      background: linear-gradient(to bottom, var(--primary-light), white);
+    }
+    .plan-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--primary); color: white;
+      font-size: 0.75rem; font-weight: 700; padding: 4px 14px; border-radius: 100px;
+    }
+    .plan-price { font-size: 2.2rem; font-weight: 800; color: var(--primary); font-family: var(--font-heading); }
+    .plan-period { font-size: 0.9rem; color: var(--text-light); }
+    .plan-features { list-style: none; margin: 20px 0; display: flex; flex-direction: column; gap: 10px; }
+    .plan-features li { font-size: 0.875rem; color: var(--text-mid); display: flex; align-items: center; gap: 8px; }
+    .plan-features li::before { content: '✓'; color: var(--secondary); font-weight: 700; }
+    .service-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 48px; }
+    .tab-btn {
+      padding: 10px 20px; border-radius: 100px;
+      border: 2px solid var(--border); background: white;
+      font-weight: 600; font-size: 0.875rem; cursor: pointer;
+      transition: all var(--transition); color: var(--text-mid);
+    }
+    .tab-btn.active, .tab-btn:hover { background: var(--primary); border-color: var(--primary); color: white; }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🌸</div>Iris Care Services</a>
+    <div class="nav-links">
+      <a href="index.html"         class="nav-link">Home</a>
+      <a href="services.html"      class="nav-link active">Services</a>
+      <a href="assessment.html"    class="nav-link">Care Assessment</a>
+      <a href="family-portal.html" class="nav-link">Family Portal</a>
+      <a href="careers.html"       class="nav-link">Careers</a>
+      <a href="contact.html"       class="nav-link">Contact</a>
+    </div>
+    <a href="contact.html" class="btn btn-primary btn-sm nav-cta">Get Started</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html" class="nav-link">Home</a>
+  <a href="services.html" class="nav-link">Services</a>
+  <a href="assessment.html" class="nav-link">Care Assessment</a>
+  <a href="family-portal.html" class="nav-link">Family Portal</a>
+  <a href="careers.html" class="nav-link">Careers</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+  <a href="contact.html" class="btn btn-primary">Get Started</a>
+</div>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> <span>›</span> <span>Services</span></div>
+    <h1>Our Care Services</h1>
+    <p>Flexible, personalised home care packages — from a few hours a week to full-time live-in support.</p>
+  </div>
+</div>
+
+<!-- SERVICE NAVIGATION TABS -->
+<div style="background:white; border-bottom:1px solid var(--border); position:sticky; top:74px; z-index:100; padding:16px 0;">
+  <div class="container">
+    <div class="service-tabs">
+      <a href="#personal"     class="tab-btn">🤲 Personal Care</a>
+      <a href="#dementia"     class="tab-btn">🧠 Dementia Care</a>
+      <a href="#companionship" class="tab-btn">🤝 Companionship</a>
+      <a href="#livein"       class="tab-btn">🏠 Live-in Care</a>
+      <a href="#estimator"    class="tab-btn active">💰 Cost Estimator</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PERSONAL CARE ===== -->
+<div id="personal" class="service-detail">
+  <div class="container">
+    <div class="grid-2" style="align-items:flex-start; gap:64px;">
+      <div>
+        <div class="section-label">🤲 Personal Care</div>
+        <h2 style="margin-bottom:16px;">Personal Care &amp; Daily Living</h2>
+        <p style="font-size:1.05rem; margin-bottom:24px;">Our personal care service provides dignified, professional assistance with the everyday tasks that help maintain health, wellbeing and independence. Every visit is guided by the individual's own preferences and routine.</p>
+        <p>Our trained carers provide discreet, respectful support — never rushing, always adapting to the pace and preferences of the person they're caring for.</p>
+
+        <div class="service-feature-list">
+          <div class="service-feature">Washing, bathing and showering</div>
+          <div class="service-feature">Dressing and grooming</div>
+          <div class="service-feature">Oral and skin care</div>
+          <div class="service-feature">Medication prompting and administration</div>
+          <div class="service-feature">Continence care and catheter management</div>
+          <div class="service-feature">Meal preparation and nutrition support</div>
+          <div class="service-feature">Moving and handling assistance</div>
+          <div class="service-feature">Light domestic tasks</div>
+        </div>
+
+        <div style="background:var(--primary-light); border-radius:var(--radius-md); padding:20px; margin-top:28px; border-left:4px solid var(--primary);">
+          <div style="font-weight:700; margin-bottom:6px;">Flexible Scheduling</div>
+          <div style="font-size:0.875rem; color:var(--text-mid);">Visits from 30 minutes to several hours, once daily to multiple times per day — including evenings and weekends.</div>
+        </div>
+        <a href="contact.html" class="btn btn-primary" style="margin-top:24px;">Enquire About Personal Care →</a>
+      </div>
+      <div>
+        <div style="background:linear-gradient(135deg,#E0F2FE,#BAE6FD); border-radius:var(--radius-xl); height:380px; display:flex; align-items:center; justify-content:center; font-size:8rem; margin-bottom:24px;">🤲</div>
+        <div class="card" style="padding:28px;">
+          <h4 style="margin-bottom:16px;">Typical weekly costs</h4>
+          <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border); font-size:0.9rem;">
+            <span>1 daily visit (1 hour)</span><span style="font-weight:700; color:var(--primary);">From £154/wk</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border); font-size:0.9rem;">
+            <span>2 daily visits (1 hour each)</span><span style="font-weight:700; color:var(--primary);">From £308/wk</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:10px 0; font-size:0.9rem;">
+            <span>Morning + evening (1.5hr total)</span><span style="font-weight:700; color:var(--primary);">From £231/wk</span>
+          </div>
+          <a href="#estimator" class="btn btn-secondary btn-sm" style="margin-top:16px; width:100%; justify-content:center;">Use the Cost Estimator →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DEMENTIA CARE ===== -->
+<div id="dementia" class="service-detail bg-light" style="background:var(--bg-light);">
+  <div class="container">
+    <div class="grid-2" style="align-items:flex-start; gap:64px;">
+      <div>
+        <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A); border-radius:var(--radius-xl); height:380px; display:flex; align-items:center; justify-content:center; font-size:8rem; margin-bottom:24px;">🧠</div>
+        <div class="card" style="padding:28px; background:white;">
+          <div style="font-size:1.5rem; font-weight:800; color:var(--primary); margin-bottom:8px;">Specialist Training</div>
+          <p style="font-size:0.875rem;">All dementia carers complete City &amp; Guilds Level 2/3 dementia care qualifications and the Dementia Care Mapping methodology.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;">
+            <span style="background:var(--accent-light); color:#92400E; font-size:0.78rem; font-weight:600; padding:5px 12px; border-radius:100px;">City &amp; Guilds</span>
+            <span style="background:var(--accent-light); color:#92400E; font-size:0.78rem; font-weight:600; padding:5px 12px; border-radius:100px;">DCM Trained</span>
+            <span style="background:var(--accent-light); color:#92400E; font-size:0.78rem; font-weight:600; padding:5px 12px; border-radius:100px;">Person-Centred</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label" style="background:var(--accent-light); color:#92400E;">🧠 Dementia Care</div>
+        <h2 style="margin-bottom:16px;">Dementia &amp; Alzheimer's Care</h2>
+        <p style="font-size:1.05rem; margin-bottom:24px;">We provide specialist, person-centred support for people living with dementia and Alzheimer's — helping them remain safely at home for longer, with familiar surroundings, routines and relationships intact.</p>
+        <p>Our dementia-trained carers understand that every experience of dementia is unique. They build trust gradually, create reassuring routines, and use therapeutic activities to engage and support cognitive wellbeing.</p>
+
+        <div class="service-feature-list">
+          <div class="service-feature">Structured daily routines to reduce anxiety</div>
+          <div class="service-feature">Safe home environment checks and adaptations</div>
+          <div class="service-feature">Therapeutic activities: music, reminiscence, puzzles</div>
+          <div class="service-feature">Medication management and supervision</div>
+          <div class="service-feature">Behaviour and distress de-escalation</div>
+          <div class="service-feature">Carer and family support and education</div>
+          <div class="service-feature">Coordination with GP, community nurses and specialists</div>
+        </div>
+
+        <a href="contact.html" class="btn btn-primary" style="margin-top:24px; background:var(--accent); border-color:var(--accent);">Enquire About Dementia Care →</a>
+        <a href="assessment.html" class="btn btn-secondary" style="margin-top:24px; margin-left:12px;">Take Care Assessment</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COMPANIONSHIP ===== -->
+<div id="companionship" class="service-detail">
+  <div class="container">
+    <div class="grid-2" style="align-items:flex-start; gap:64px;">
+      <div>
+        <div class="section-label" style="background:var(--secondary-light); color:#065F46;">🤝 Companionship</div>
+        <h2 style="margin-bottom:16px;">Companionship &amp; Social Support</h2>
+        <p style="font-size:1.05rem; margin-bottom:24px;">Loneliness and social isolation profoundly affect health and quality of life. Our companionship service provides meaningful human connection, social engagement and emotional support — enriching daily life and maintaining mental wellbeing.</p>
+
+        <div class="service-feature-list">
+          <div class="service-feature">Meaningful conversation and active listening</div>
+          <div class="service-feature">Accompanied outings: parks, shopping, cafés</div>
+          <div class="service-feature">Hobbies and interests: crafts, gardening, reading</div>
+          <div class="service-feature">Technology support: video calls with family</div>
+          <div class="service-feature">Light meal preparation and sitting together</div>
+          <div class="service-feature">Help with correspondence and appointments</div>
+          <div class="service-feature">Pet care and dog walking companionship</div>
+        </div>
+
+        <div style="background:var(--secondary-light); border-radius:var(--radius-md); padding:20px; margin-top:28px; border-left:4px solid var(--secondary);">
+          <div style="font-weight:700; margin-bottom:6px; color:#065F46;">Did you know?</div>
+          <div style="font-size:0.875rem; color:var(--text-mid);">Research shows that social isolation increases the risk of dementia by 50% and cardiovascular disease by 30%. Regular companionship care makes a profound difference.</div>
+        </div>
+        <a href="contact.html" class="btn btn-primary" style="margin-top:24px; background:var(--secondary); border-color:var(--secondary);">Enquire About Companionship →</a>
+      </div>
+      <div>
+        <div style="background:linear-gradient(135deg,#D1FAE5,#A7F3D0); border-radius:var(--radius-xl); height:380px; display:flex; align-items:center; justify-content:center; font-size:8rem; margin-bottom:24px;">🤝</div>
+        <div class="card" style="padding:28px;">
+          <h4 style="margin-bottom:4px;">Companionship Packages</h4>
+          <p style="font-size:0.85rem; color:var(--text-light); margin-bottom:16px;">Flexible options to suit any schedule</p>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:12px; background:var(--bg-light); border-radius:var(--radius-sm);">
+              <div><div style="font-weight:600; font-size:0.9rem;">2 visits/week</div><div style="font-size:0.8rem; color:var(--text-light);">2 hrs each</div></div>
+              <div style="font-weight:700; color:var(--secondary);">£144/wk</div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:12px; background:var(--bg-light); border-radius:var(--radius-sm);">
+              <div><div style="font-weight:600; font-size:0.9rem;">3 visits/week</div><div style="font-size:0.8rem; color:var(--text-light);">2 hrs each</div></div>
+              <div style="font-weight:700; color:var(--secondary);">£216/wk</div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:12px; background:var(--bg-light); border-radius:var(--radius-sm);">
+              <div><div style="font-weight:600; font-size:0.9rem;">Daily visits</div><div style="font-size:0.8rem; color:var(--text-light);">1–2 hrs/day</div></div>
+              <div style="font-weight:700; color:var(--secondary);">From £252/wk</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LIVE-IN CARE ===== -->
+<div id="livein" class="service-detail bg-light" style="background:var(--bg-light);">
+  <div class="container">
+    <div class="grid-2" style="align-items:flex-start; gap:64px;">
+      <div>
+        <div style="background:linear-gradient(135deg,#EDE9FE,#DDD6FE); border-radius:var(--radius-xl); height:380px; display:flex; align-items:center; justify-content:center; font-size:8rem; margin-bottom:24px;">🏠</div>
+        <div class="card" style="padding:28px; background:white;">
+          <h4 style="margin-bottom:16px;">Live-in vs Care Home</h4>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:0.82rem;">
+            <div style="background:var(--secondary-light); padding:10px; border-radius:8px; text-align:center; font-weight:600; color:#065F46;">✓ Familiar home</div>
+            <div style="background:var(--bg-light); padding:10px; border-radius:8px; text-align:center; color:var(--text-light);">✗ Shared facility</div>
+            <div style="background:var(--secondary-light); padding:10px; border-radius:8px; text-align:center; font-weight:600; color:#065F46;">✓ 1:1 dedicated care</div>
+            <div style="background:var(--bg-light); padding:10px; border-radius:8px; text-align:center; color:var(--text-light);">Staff shared by many</div>
+            <div style="background:var(--secondary-light); padding:10px; border-radius:8px; text-align:center; font-weight:600; color:#065F46;">✓ Your routine</div>
+            <div style="background:var(--bg-light); padding:10px; border-radius:8px; text-align:center; color:var(--text-light);">Fixed schedule</div>
+            <div style="background:var(--secondary-light); padding:10px; border-radius:8px; text-align:center; font-weight:600; color:#065F46;">✓ Pets welcome</div>
+            <div style="background:var(--bg-light); padding:10px; border-radius:8px; text-align:center; color:var(--text-light);">Usually not permitted</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label" style="background:#EDE9FE; color:#5B21B6;">🏠 Live-in Care</div>
+        <h2 style="margin-bottom:16px;">Live-in &amp; 24-Hour Care</h2>
+        <p style="font-size:1.05rem; margin-bottom:24px;">For those who need comprehensive, round-the-clock support, our live-in care service provides a dedicated, live-in carer — ensuring continuous support while keeping your loved one in the comfort and familiarity of their own home.</p>
+        <p>Our live-in carers are carefully matched to each individual based on personality, interests and care needs. They become a trusted part of the household while maintaining full professional standards.</p>
+
+        <div class="service-feature-list">
+          <div class="service-feature">24/7 availability and overnight support</div>
+          <div class="service-feature">All personal care and medication management</div>
+          <div class="service-feature">Full domestic support: cooking, cleaning, laundry</div>
+          <div class="service-feature">Carer matching based on interests and personality</div>
+          <div class="service-feature">Regular care coordination reviews</div>
+          <div class="service-feature">Emergency backup carer always available</div>
+          <div class="service-feature">Ideal for dementia, post-surgery or palliative care</div>
+        </div>
+
+        <div style="background:#EDE9FE; border-radius:var(--radius-md); padding:20px; margin-top:28px; border-left:4px solid #7C3AED;">
+          <div style="font-weight:700; margin-bottom:6px; color:#5B21B6;">Typical Live-in Care Cost</div>
+          <div style="font-size:0.875rem; color:var(--text-mid);">From <strong>£1,260/week</strong> — often comparable to or cheaper than residential care, with far more personalised support.</div>
+        </div>
+        <a href="contact.html" class="btn btn-primary" style="margin-top:24px; background:#7C3AED; border-color:#7C3AED;">Enquire About Live-in Care →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COST ESTIMATOR ===== -->
+<section id="estimator" class="section">
+  <div class="container">
+    <div class="section-header centered animate-fade-up" style="margin-bottom:60px;">
+      <div class="section-label">💰 Cost Estimator</div>
+      <h2>Estimate Your Weekly Care Cost</h2>
+      <p>Use the sliders below for an indicative estimate. For a precise quote, book a free home assessment.</p>
+    </div>
+    <div class="grid-2" style="align-items:flex-start; gap:48px;">
+      <div class="estimator-box animate-fade-up">
+        <h3 style="margin-bottom:28px;">Configure Your Care</h3>
+
+        <div class="form-group">
+          <label class="form-label">Type of Care</label>
+          <select class="form-select" id="est-type" onchange="updateEstimate()">
+            <option value="personal">Personal Care (£22/hr)</option>
+            <option value="dementia">Dementia Care (£26/hr)</option>
+            <option value="companion">Companionship (£18/hr)</option>
+            <option value="livein">Live-in Care (flat rate)</option>
+          </select>
+        </div>
+
+        <div class="slider-group" id="hourly-group">
+          <div class="slider-label">
+            <span>Hours per visit</span>
+            <span class="slider-val" id="hours-val">2h</span>
+          </div>
+          <input type="range" id="est-hours" min="1" max="8" value="2" step="0.5" oninput="updateEstimate()" />
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-light); margin-top:4px;">
+            <span>30min</span><span>8hrs</span>
+          </div>
+        </div>
+
+        <div class="slider-group" id="days-group">
+          <div class="slider-label">
+            <span>Visits per week</span>
+            <span class="slider-val" id="days-val">7</span>
+          </div>
+          <input type="range" id="est-days" min="1" max="7" value="7" step="1" oninput="updateEstimate()" />
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-light); margin-top:4px;">
+            <span>1</span><span>7 days</span>
+          </div>
+        </div>
+
+        <div id="est-output" style="margin-top:8px; background:var(--primary-light); border-radius:var(--radius-md); padding:4px;">
+          <!-- Populated by JS -->
+        </div>
+
+        <div style="margin-top:20px; padding:16px; background:var(--accent-light); border-radius:var(--radius-md); font-size:0.82rem; color:#92400E;">
+          <strong>💡 Tip:</strong> You may be entitled to NHS Continuing Healthcare, Attendance Allowance (£101.75/wk) or a local authority direct payment. Ask us about funding options.
+        </div>
+      </div>
+
+      <div class="animate-fade-up">
+        <h3 style="margin-bottom:28px;">Our Care Packages</h3>
+        <div style="display:flex; flex-direction:column; gap:20px;">
+
+          <div class="plan-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
+              <div>
+                <div style="font-weight:700; font-size:1.1rem;">Essential</div>
+                <div style="font-size:0.85rem; color:var(--text-light);">Perfect for getting started</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="plan-price">£22<span class="plan-period">/hr</span></div>
+              </div>
+            </div>
+            <ul class="plan-features">
+              <li>Up to 14hrs/week</li>
+              <li>Personal care &amp; daily tasks</li>
+              <li>Dedicated carer</li>
+              <li>Weekly care coordination</li>
+            </ul>
+            <a href="contact.html" class="btn btn-secondary btn-sm" style="width:100%; justify-content:center;">Enquire</a>
+          </div>
+
+          <div class="plan-card featured">
+            <div class="plan-badge">Most Popular</div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
+              <div>
+                <div style="font-weight:700; font-size:1.1rem;">Comprehensive</div>
+                <div style="font-size:0.85rem; color:var(--text-light);">All-round daily support</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="plan-price">£22–26<span class="plan-period">/hr</span></div>
+              </div>
+            </div>
+            <ul class="plan-features">
+              <li>14–28hrs/week</li>
+              <li>Personal care, meals &amp; companionship</li>
+              <li>Specialist carer matching</li>
+              <li>Family Portal access</li>
+              <li>Monthly review meetings</li>
+            </ul>
+            <a href="contact.html" class="btn btn-primary btn-sm" style="width:100%; justify-content:center;">Enquire</a>
+          </div>
+
+          <div class="plan-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
+              <div>
+                <div style="font-weight:700; font-size:1.1rem;">Live-in</div>
+                <div style="font-size:0.85rem; color:var(--text-light);">Round-the-clock care</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="plan-price">£1,260<span class="plan-period">/wk</span></div>
+              </div>
+            </div>
+            <ul class="plan-features">
+              <li>24/7 live-in carer</li>
+              <li>All care needs covered</li>
+              <li>Personality-matched carer</li>
+              <li>Emergency backup cover</li>
+              <li>Quarterly reviews</li>
+            </ul>
+            <a href="contact.html" class="btn btn-secondary btn-sm" style="width:100%; justify-content:center;">Enquire</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-header centered animate-fade-up" style="margin-bottom:48px;">
+      <div class="section-label">❓ FAQs</div>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div style="max-width:760px; margin:0 auto;">
+
+      <div class="faq-item">
+        <button class="faq-question">How quickly can care begin? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">In most cases we can arrange an initial home assessment within 24–48 hours, and care can begin within 48–72 hours of the assessment for standard packages. For urgent hospital discharges, we work as quickly as possible — often same-day.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Will my loved one always have the same carer? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Yes — consistency is important to us and to our clients. We aim to assign a primary carer with a small, consistent team so your loved one always sees familiar faces. You'll meet the carer before they begin, and if the match isn't right, we'll find someone better suited at no extra cost.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Are your carers insured and DBS checked? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Absolutely. All our carers hold enhanced DBS certificates, are fully insured under our employer's liability and public liability policies, and are directly employed by Iris Care Services (not self-employed agencies). They receive paid training and we handle all employment obligations.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Can I change or cancel the care package? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Yes, with just one week's notice for most changes. We understand that care needs evolve — you can increase, reduce or change the focus of care at any time. We will never lock you into a long-term contract you can't adjust.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">How is care funded? Can the council help? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Funding options include self-funding, direct payments from the local authority (following a care needs assessment), NHS Continuing Healthcare (for complex medical needs), Attendance Allowance, and Personal Independence Payment (PIP). Our care coordinators can guide you through all options during your free home assessment.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="background:linear-gradient(135deg, var(--primary-dark), var(--primary));">
+  <div class="container text-center animate-fade-up">
+    <h2 style="color:white; margin-bottom:16px;">Ready to Discuss Your Care Needs?</h2>
+    <p style="color:rgba(255,255,255,0.8); max-width:500px; margin:0 auto 32px; font-size:1.05rem;">A free, no-obligation home assessment — at a time that suits you. No pressure, no commitment.</p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="contact.html" class="btn btn-accent btn-lg">Book Free Assessment</a>
+      <a href="tel:07369206962" class="btn btn-ghost btn-lg">📞 07369 206962</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none; padding-top:0;">
+      <div>© 2025 Iris Care Services Ltd.</div>
+      <div class="footer-certs">
+        <span class="cert-badge">CQC Regulated</span>
+        <span class="cert-badge">ICO Registered</span>
+        <span class="cert-badge">Skills for Care</span>
+      </div>
+      <div style="display:flex; gap:16px;">
+        <a href="index.html" style="color:rgba(255,255,255,0.5);">Home</a>
+        <a href="contact.html" style="color:rgba(255,255,255,0.5);">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="chat-float">💬</button>
+<div class="chat-bubble">
+  <button class="chat-close">✕</button>
+  <h4>👋 Questions about services?</h4>
+  <p>Call or message us — we're happy to help.</p>
+  <a href="tel:07369206962" class="btn btn-primary btn-sm" style="width:100%; justify-content:center; margin-bottom:8px;">📞 07369 206962</a>
+  <a href="contact.html" class="btn btn-secondary btn-sm" style="width:100%; justify-content:center;">Send a Message</a>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  // Live slider labels
+  document.getElementById('est-days').addEventListener('input', function() {
+    document.getElementById('days-val').textContent = this.value + (this.value == 1 ? ' day' : ' days');
+  });
+  document.getElementById('est-type').addEventListener('change', function() {
+    const isLiveIn = this.value === 'livein';
+    document.getElementById('hourly-group').style.display = isLiveIn ? 'none' : '';
+    document.getElementById('days-group').style.display  = isLiveIn ? 'none' : '';
+  });
+
+  // Style range slider fill dynamically
+  function updateRangeFill(input) {
+    const val = (input.value - input.min) / (input.max - input.min) * 100;
+    input.style.background = `linear-gradient(to right, var(--primary) ${val}%, var(--border) ${val}%)`;
+  }
+  document.querySelectorAll('input[type="range"]').forEach(r => {
+    r.addEventListener('input', () => updateRangeFill(r));
+    updateRangeFill(r);
+  });
+
+  updateEstimate();
+</script>
+</body>
+</html>
